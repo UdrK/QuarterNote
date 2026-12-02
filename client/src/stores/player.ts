@@ -1,4 +1,4 @@
-import { reactive, ref } from 'vue';
+import { useSyncExternalStore } from 'react';
 import type { Track, PlaybackRate, RepeatMode } from '@quarter-note/shared';
 
 export function formatTime(seconds: number): string {
@@ -10,8 +10,6 @@ export function formatTime(seconds: number): string {
 
 const audio = new Audio();
 
-// Web Audio API analyser (lazy singleton, desktop-only to preserve mobile background playback)
-// All chars from Unicode Block Elements (U+2581..U+2588) for strictly identical glyph width
 const EQ_CHARS = ['▁', '▂', '▃', '▄', '▅', '▆', '▇', '█'];
 let audioCtx: AudioContext | null = null;
 let analyser: AnalyserNode | null = null;
@@ -28,7 +26,9 @@ function shouldEnableAnalyser(): boolean {
 function ensureAnalyser(): void {
   if (analyser || analyserFailed || !shouldEnableAnalyser()) return;
   try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AudioCtx =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) {
       analyserFailed = true;
       return;
@@ -60,7 +60,6 @@ function resumeAudioContext(): void {
   }
 }
 
-// 12 logarithmic frequency bands for fftSize = 256 (~172 Hz/bin at 44.1 kHz)
 const EQ_BANDS: [number, number][] = [
   [0, 1],
   [1, 2],
@@ -78,7 +77,7 @@ const EQ_BANDS: [number, number][] = [
 
 /**
  * Returns a fixed-width 12-char real-time ASCII spectrum string from the Web Audio
- * AnalyserNode, or null when unavailable (allowing fallback to animated bars).
+ * AnalyserNode, or null when unavailable.
  */
 export function getEqSpectrumString(): string | null {
   if (!analyser || !freqData || !audioCtx || audioCtx.state !== 'running') {
@@ -100,61 +99,94 @@ export function getEqSpectrumString(): string | null {
   return out;
 }
 
+export interface PlayerState {
+  currentTrack: Track | null;
+  isPlaying: boolean;
+  currentTime: number;
+  duration: number;
+  playbackRate: PlaybackRate;
+  volume: number;
+  isMuted: boolean;
+  repeatMode: RepeatMode;
+  shuffle: boolean;
+  queue: Track[];
+  queueIndex: number;
+  isQueueOpen: boolean;
+  isLoading: boolean;
+}
+
 const savedVolume = parseFloat(localStorage.getItem('qn_volume') || '0.8');
 const savedRate = parseFloat(localStorage.getItem('qn_rate') || '1.0') as PlaybackRate;
 const savedRepeat = (localStorage.getItem('qn_repeat') || 'off') as RepeatMode;
 
-export const playerState = reactive({
-  currentTrack: null as Track | null,
+let state: PlayerState = {
+  currentTrack: null,
   isPlaying: false,
   currentTime: 0,
   duration: 0,
   playbackRate: savedRate || 1.0,
-  volume: savedVolume,
+  volume: isNaN(savedVolume) ? 0.8 : savedVolume,
   isMuted: false,
   repeatMode: savedRepeat,
   shuffle: false,
-  queue: [] as Track[],
+  queue: [],
   queueIndex: -1,
   isQueueOpen: false,
   isLoading: false,
-});
+};
 
-// Configure audio instance
-audio.volume = playerState.volume;
-audio.playbackRate = playerState.playbackRate;
+const listeners = new Set<() => void>();
+
+function updateState(patch: Partial<PlayerState>): void {
+  state = { ...state, ...patch };
+  for (const listener of listeners) listener();
+}
+
+export function getPlayerState(): PlayerState {
+  return state;
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function usePlayerState(): PlayerState {
+  return useSyncExternalStore(subscribe, getPlayerState, getPlayerState);
+}
+
+audio.volume = state.volume;
+audio.playbackRate = state.playbackRate;
 
 audio.addEventListener('timeupdate', () => {
-  playerState.currentTime = audio.currentTime;
+  updateState({ currentTime: audio.currentTime });
 });
 
 audio.addEventListener('loadedmetadata', () => {
-  playerState.duration = audio.duration;
-  playerState.isLoading = false;
-  audio.playbackRate = playerState.playbackRate;
+  audio.playbackRate = state.playbackRate;
+  updateState({ duration: audio.duration, isLoading: false });
 });
 
 audio.addEventListener('play', () => {
-  playerState.isPlaying = true;
+  updateState({ isPlaying: true });
 });
 
 audio.addEventListener('pause', () => {
-  playerState.isPlaying = false;
+  updateState({ isPlaying: false });
 });
 
 audio.addEventListener('waiting', () => {
-  playerState.isLoading = true;
+  updateState({ isLoading: true });
 });
 
 audio.addEventListener('playing', () => {
-  playerState.isLoading = false;
-  playerState.isPlaying = true;
+  updateState({ isLoading: false, isPlaying: true });
 });
 
 audio.addEventListener('ended', () => {
-  if (playerState.repeatMode === 'one') {
+  if (state.repeatMode === 'one') {
     audio.currentTime = 0;
-    audio.play();
+    audio.play().catch(console.error);
   } else {
     playerActions.next(true);
   }
@@ -162,42 +194,46 @@ audio.addEventListener('ended', () => {
 
 audio.addEventListener('error', (e) => {
   console.error('Audio playback error:', e);
-  playerState.isLoading = false;
-  playerState.isPlaying = false;
+  updateState({ isLoading: false, isPlaying: false });
 });
 
 export const playerActions = {
   playTrack(track: Track, newQueue?: Track[]) {
-    playerState.currentTrack = track;
+    let nextQueue = state.queue;
+    let nextIndex = state.queueIndex;
 
     if (newQueue && newQueue.length > 0) {
-      playerState.queue = [...newQueue];
-      playerState.queueIndex = playerState.queue.findIndex(t => t.id === track.id);
+      nextQueue = [...newQueue];
+      nextIndex = nextQueue.findIndex((t) => t.id === track.id);
+    } else if (state.queue.length === 0 || !state.queue.some((t) => t.id === track.id)) {
+      nextQueue = [track];
+      nextIndex = 0;
     } else {
-      if (playerState.queue.length === 0 || !playerState.queue.some(t => t.id === track.id)) {
-        playerState.queue = [track];
-        playerState.queueIndex = 0;
-      } else {
-        playerState.queueIndex = playerState.queue.findIndex(t => t.id === track.id);
-      }
+      nextIndex = state.queue.findIndex((t) => t.id === track.id);
     }
 
-    playerState.isLoading = true;
+    updateState({
+      currentTrack: track,
+      queue: nextQueue,
+      queueIndex: nextIndex,
+      isLoading: true,
+    });
+
     audio.src = `/api/stream/${track.id}`;
-    audio.playbackRate = playerState.playbackRate;
+    audio.playbackRate = state.playbackRate;
     resumeAudioContext();
-    audio.play().catch(err => {
+    audio.play().catch((err) => {
       console.warn('Autoplay prevented or failed:', err);
-      playerState.isLoading = false;
+      updateState({ isLoading: false });
     });
   },
 
   togglePlay() {
-    if (!playerState.currentTrack && playerState.queue.length > 0) {
-      this.playTrack(playerState.queue[0]);
+    if (!state.currentTrack && state.queue.length > 0) {
+      this.playTrack(state.queue[0]);
       return;
     }
-    if (playerState.isPlaying) {
+    if (state.isPlaying) {
       audio.pause();
     } else {
       resumeAudioContext();
@@ -206,141 +242,148 @@ export const playerActions = {
   },
 
   next(fromAutoEnd = false) {
-    if (playerState.queue.length === 0) return;
+    if (state.queue.length === 0) return;
 
-    if (playerState.shuffle) {
-      const nextIdx = Math.floor(Math.random() * playerState.queue.length);
-      playerState.queueIndex = nextIdx;
-      this.playTrack(playerState.queue[nextIdx]);
+    if (state.shuffle) {
+      const nextIdx = Math.floor(Math.random() * state.queue.length);
+      updateState({ queueIndex: nextIdx });
+      this.playTrack(state.queue[nextIdx]);
       return;
     }
 
-    if (playerState.queueIndex < playerState.queue.length - 1) {
-      playerState.queueIndex++;
-      this.playTrack(playerState.queue[playerState.queueIndex]);
-    } else if (playerState.repeatMode === 'all' || !fromAutoEnd) {
-      playerState.queueIndex = 0;
-      this.playTrack(playerState.queue[0]);
+    if (state.queueIndex < state.queue.length - 1) {
+      const nextIdx = state.queueIndex + 1;
+      updateState({ queueIndex: nextIdx });
+      this.playTrack(state.queue[nextIdx]);
+    } else if (state.repeatMode === 'all' || !fromAutoEnd) {
+      updateState({ queueIndex: 0 });
+      this.playTrack(state.queue[0]);
     } else {
-      playerState.isPlaying = false;
+      updateState({ isPlaying: false });
     }
   },
 
   prev() {
-    // If playing for more than 3 seconds, restart current track
-    if (playerState.currentTime > 3) {
+    if (state.currentTime > 3) {
       audio.currentTime = 0;
       return;
     }
 
-    if (playerState.queueIndex > 0) {
-      playerState.queueIndex--;
-      this.playTrack(playerState.queue[playerState.queueIndex]);
-    } else if (playerState.queue.length > 0) {
-      playerState.queueIndex = playerState.queue.length - 1;
-      this.playTrack(playerState.queue[playerState.queueIndex]);
+    if (state.queueIndex > 0) {
+      const prevIdx = state.queueIndex - 1;
+      updateState({ queueIndex: prevIdx });
+      this.playTrack(state.queue[prevIdx]);
+    } else if (state.queue.length > 0) {
+      const lastIdx = state.queue.length - 1;
+      updateState({ queueIndex: lastIdx });
+      this.playTrack(state.queue[lastIdx]);
     }
   },
 
   seek(seconds: number) {
     audio.currentTime = seconds;
-    playerState.currentTime = seconds;
+    updateState({ currentTime: seconds });
   },
 
   setRate(rate: PlaybackRate) {
-    playerState.playbackRate = rate;
     audio.playbackRate = rate;
     localStorage.setItem('qn_rate', String(rate));
+    updateState({ playbackRate: rate });
   },
 
   setVolume(vol: number) {
     const clamped = Math.max(0, Math.min(1, vol));
-    playerState.volume = clamped;
-    playerState.isMuted = clamped === 0;
     audio.volume = clamped;
     localStorage.setItem('qn_volume', String(clamped));
+    updateState({ volume: clamped, isMuted: clamped === 0 });
   },
 
   toggleMute() {
-    if (playerState.isMuted) {
-      audio.volume = playerState.volume || 0.5;
-      playerState.isMuted = false;
+    if (state.isMuted) {
+      audio.volume = state.volume || 0.5;
+      updateState({ isMuted: false });
     } else {
       audio.volume = 0;
-      playerState.isMuted = true;
+      updateState({ isMuted: true });
     }
   },
 
   toggleRepeat() {
-    if (playerState.repeatMode === 'off') {
-      playerState.repeatMode = 'all';
-    } else if (playerState.repeatMode === 'all') {
-      playerState.repeatMode = 'one';
-    } else {
-      playerState.repeatMode = 'off';
-    }
-    localStorage.setItem('qn_repeat', playerState.repeatMode);
+    const next: RepeatMode =
+      state.repeatMode === 'off' ? 'all' : state.repeatMode === 'all' ? 'one' : 'off';
+    localStorage.setItem('qn_repeat', next);
+    updateState({ repeatMode: next });
   },
 
   toggleShuffle() {
-    playerState.shuffle = !playerState.shuffle;
+    updateState({ shuffle: !state.shuffle });
   },
 
-  toggleQueue() {
-    playerState.isQueueOpen = !playerState.isQueueOpen;
+  toggleQueue(open?: boolean) {
+    updateState({ isQueueOpen: open !== undefined ? open : !state.isQueueOpen });
   },
 
   addToQueue(track: Track) {
-    playerState.queue.push(track);
+    updateState({ queue: [...state.queue, track] });
   },
 
   playNext(track: Track) {
-    if (playerState.queueIndex >= 0) {
-      playerState.queue.splice(playerState.queueIndex + 1, 0, track);
+    const nextQueue = [...state.queue];
+    if (state.queueIndex >= 0) {
+      nextQueue.splice(state.queueIndex + 1, 0, track);
     } else {
-      playerState.queue.push(track);
+      nextQueue.push(track);
     }
+    updateState({ queue: nextQueue });
   },
 
   removeFromQueue(index: number) {
-    if (index === playerState.queueIndex) {
+    if (index === state.queueIndex) {
       this.next();
     }
-    playerState.queue.splice(index, 1);
-    if (index < playerState.queueIndex) {
-      playerState.queueIndex--;
-    }
+    const nextQueue = [...state.queue];
+    nextQueue.splice(index, 1);
+    const nextIndex = index < state.queueIndex ? state.queueIndex - 1 : state.queueIndex;
+    updateState({ queue: nextQueue, queueIndex: nextIndex });
   },
 
   clearQueue() {
-    const current = playerState.currentTrack;
+    const current = state.currentTrack;
     if (current) {
-      playerState.queue = [current];
-      playerState.queueIndex = 0;
+      updateState({ queue: [current], queueIndex: 0 });
     } else {
-      playerState.queue = [];
-      playerState.queueIndex = -1;
+      updateState({ queue: [], queueIndex: -1 });
     }
   },
 
   moveQueueItem(fromIndex: number, toIndex: number) {
-    if (fromIndex < 0 || fromIndex >= playerState.queue.length || toIndex < 0 || toIndex >= playerState.queue.length) return;
-    const [item] = playerState.queue.splice(fromIndex, 1);
-    playerState.queue.splice(toIndex, 0, item);
-    // Adjust current playing index
-    if (fromIndex === playerState.queueIndex) {
-      playerState.queueIndex = toIndex;
-    } else if (fromIndex < playerState.queueIndex && toIndex >= playerState.queueIndex) {
-      playerState.queueIndex--;
-    } else if (fromIndex > playerState.queueIndex && toIndex <= playerState.queueIndex) {
-      playerState.queueIndex++;
+    if (
+      fromIndex < 0 ||
+      fromIndex >= state.queue.length ||
+      toIndex < 0 ||
+      toIndex >= state.queue.length
+    ) {
+      return;
     }
+    const nextQueue = [...state.queue];
+    const [item] = nextQueue.splice(fromIndex, 1);
+    nextQueue.splice(toIndex, 0, item);
+
+    let nextIndex = state.queueIndex;
+    if (fromIndex === state.queueIndex) {
+      nextIndex = toIndex;
+    } else if (fromIndex < state.queueIndex && toIndex >= state.queueIndex) {
+      nextIndex--;
+    } else if (fromIndex > state.queueIndex && toIndex <= state.queueIndex) {
+      nextIndex++;
+    }
+    updateState({ queue: nextQueue, queueIndex: nextIndex });
   },
 
   jumpToQueueIndex(index: number) {
-    if (index >= 0 && index < playerState.queue.length) {
-      playerState.queueIndex = index;
-      this.playTrack(playerState.queue[index]);
+    if (index >= 0 && index < state.queue.length) {
+      updateState({ queueIndex: index });
+      this.playTrack(state.queue[index]);
     }
   },
 };

@@ -1,4 +1,4 @@
-import { reactive } from 'vue';
+import { useSyncExternalStore } from 'react';
 import type { FavoriteContainer, FavoriteItemType } from '@quarter-note/shared';
 import {
   fetchFavorites,
@@ -11,46 +11,80 @@ import {
   moveFavoriteItemApi,
 } from '../api/client';
 
-export const favoritesState = reactive({
-  containers: [] as FavoriteContainer[],
+export interface FavoritesState {
+  containers: FavoriteContainer[];
+  favoriteArtistIds: Set<string>;
+  favoriteAlbumIds: Set<string>;
+  favoriteTrackIds: Set<string>;
+  favoritePlaylistIds: Set<string>;
+  pendingAdd: { type: FavoriteItemType; id: string } | null;
+  isLoading: boolean;
+  isInitialized: boolean;
+}
+
+let state: FavoritesState = {
+  containers: [],
   favoriteArtistIds: new Set<string>(),
   favoriteAlbumIds: new Set<string>(),
   favoriteTrackIds: new Set<string>(),
   favoritePlaylistIds: new Set<string>(),
-  pendingAdd: null as { type: FavoriteItemType; id: string } | null,
+  pendingAdd: null,
   isLoading: false,
   isInitialized: false,
-});
+};
+
+const listeners = new Set<() => void>();
+
+function updateState(patch: Partial<FavoritesState>): void {
+  state = { ...state, ...patch };
+  for (const listener of listeners) listener();
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => listeners.delete(listener);
+}
+
+export function getFavoritesState(): FavoritesState {
+  return state;
+}
+
+export function useFavoritesState(): FavoritesState {
+  return useSyncExternalStore(subscribe, getFavoritesState, getFavoritesState);
+}
 
 export function isFavorite(type: FavoriteItemType, id: string): boolean {
-  if (type === 'artist') return favoritesState.favoriteArtistIds.has(id);
-  if (type === 'album') return favoritesState.favoriteAlbumIds.has(id);
-  if (type === 'track') return favoritesState.favoriteTrackIds.has(id);
-  if (type === 'playlist') return favoritesState.favoritePlaylistIds.has(id);
+  if (type === 'artist') return state.favoriteArtistIds.has(id);
+  if (type === 'album') return state.favoriteAlbumIds.has(id);
+  if (type === 'track') return state.favoriteTrackIds.has(id);
+  if (type === 'playlist') return state.favoritePlaylistIds.has(id);
   return false;
 }
 
+export function clearPendingAdd(): void {
+  updateState({ pendingAdd: null });
+}
+
 export async function initFavorites(): Promise<void> {
-  if (favoritesState.isInitialized) return;
+  if (state.isInitialized) return;
   try {
     const ids = await fetchFavoriteIds();
-    favoritesState.favoriteArtistIds = new Set(ids.artists);
-    favoritesState.favoriteAlbumIds = new Set(ids.albums);
-    favoritesState.favoriteTrackIds = new Set(ids.tracks);
-    favoritesState.favoritePlaylistIds = new Set(ids.playlists);
-    favoritesState.isInitialized = true;
+    updateState({
+      favoriteArtistIds: new Set(ids.artists),
+      favoriteAlbumIds: new Set(ids.albums),
+      favoriteTrackIds: new Set(ids.tracks),
+      favoritePlaylistIds: new Set(ids.playlists),
+      isInitialized: true,
+    });
   } catch (err) {
     console.error('Failed to load favorite IDs:', err);
   }
 }
 
 export async function loadFavorites(): Promise<void> {
-  favoritesState.isLoading = true;
+  updateState({ isLoading: true });
   try {
     const containers = await fetchFavorites();
-    favoritesState.containers = containers;
-
-    // Synchronize sets
     const artists = new Set<string>();
     const albums = new Set<string>();
     const tracks = new Set<string>();
@@ -65,16 +99,29 @@ export async function loadFavorites(): Promise<void> {
       }
     }
 
-    favoritesState.favoriteArtistIds = artists;
-    favoritesState.favoriteAlbumIds = albums;
-    favoritesState.favoriteTrackIds = tracks;
-    favoritesState.favoritePlaylistIds = playlists;
-    favoritesState.isInitialized = true;
+    updateState({
+      containers,
+      favoriteArtistIds: artists,
+      favoriteAlbumIds: albums,
+      favoriteTrackIds: tracks,
+      favoritePlaylistIds: playlists,
+      isInitialized: true,
+    });
   } catch (err) {
     console.error('Failed to load favorite containers:', err);
   } finally {
-    favoritesState.isLoading = false;
+    updateState({ isLoading: false });
   }
+}
+
+function setKeyForType(type: FavoriteItemType): keyof Pick<
+  FavoritesState,
+  'favoriteArtistIds' | 'favoriteAlbumIds' | 'favoriteTrackIds' | 'favoritePlaylistIds'
+> {
+  if (type === 'artist') return 'favoriteArtistIds';
+  if (type === 'album') return 'favoriteAlbumIds';
+  if (type === 'track') return 'favoriteTrackIds';
+  return 'favoritePlaylistIds';
 }
 
 export async function toggleFavorite(
@@ -82,48 +129,46 @@ export async function toggleFavorite(
   id: string,
   containerId?: string
 ): Promise<boolean> {
-  // Determine optimistic state
   const currentlyFavorited = isFavorite(type, id);
 
-  // When adding without an explicit category, open the category picker modal
   if (!currentlyFavorited && !containerId) {
-    favoritesState.pendingAdd = { type, id };
-    if (favoritesState.containers.length === 0 && !favoritesState.isLoading) {
+    updateState({ pendingAdd: { type, id } });
+    if (state.containers.length === 0 && !state.isLoading) {
       void loadFavorites();
     }
     return false;
   }
 
-  const targetSet =
-    type === 'artist'
-      ? favoritesState.favoriteArtistIds
-      : type === 'album'
-      ? favoritesState.favoriteAlbumIds
-      : type === 'track'
-      ? favoritesState.favoriteTrackIds
-      : favoritesState.favoritePlaylistIds;
-
+  const key = setKeyForType(type);
+  const nextSet = new Set(state[key]);
   if (currentlyFavorited) {
-    targetSet.delete(id);
+    nextSet.delete(id);
   } else {
-    targetSet.add(id);
+    nextSet.add(id);
   }
+  updateState({ [key]: nextSet } as Partial<FavoritesState>);
 
   try {
     const res = await toggleFavoriteApi(type, id, containerId);
 
-    // If containers are currently loaded in state, reflect change
-    if (favoritesState.containers.length > 0) {
+    if (state.containers.length > 0) {
       if (!res.favorited) {
-        for (const c of favoritesState.containers) {
-          c.items = c.items.filter((item) => !(item.itemType === type && item.itemId === id));
-        }
+        updateState({
+          containers: state.containers.map((c) => ({
+            ...c,
+            items: c.items.filter((item) => !(item.itemType === type && item.itemId === id)),
+          })),
+        });
       } else if (res.item) {
-        const destContainer = favoritesState.containers.find((c) => c.id === res.item?.containerId);
-        if (destContainer) {
-          destContainer.items.push(res.item);
+        const destExists = state.containers.some((c) => c.id === res.item?.containerId);
+        if (destExists) {
+          const item = res.item;
+          updateState({
+            containers: state.containers.map((c) =>
+              c.id === item.containerId ? { ...c, items: [...c.items, item] } : c
+            ),
+          });
         } else {
-          // If container not found, reload all containers
           await loadFavorites();
         }
       }
@@ -131,12 +176,13 @@ export async function toggleFavorite(
 
     return res.favorited;
   } catch (err) {
-    // Rollback optimistic update
+    const rollbackSet = new Set(state[key]);
     if (currentlyFavorited) {
-      targetSet.add(id);
+      rollbackSet.add(id);
     } else {
-      targetSet.delete(id);
+      rollbackSet.delete(id);
     }
+    updateState({ [key]: rollbackSet } as Partial<FavoritesState>);
     console.error('Failed to toggle favorite:', err);
     throw err;
   }
@@ -144,48 +190,49 @@ export async function toggleFavorite(
 
 export async function createDivider(title: string): Promise<FavoriteContainer> {
   const container = await createContainerApi(title);
-  favoritesState.containers.push(container);
+  updateState({ containers: [...state.containers, container] });
   return container;
 }
 
 export async function renameDivider(id: string, newTitle: string): Promise<void> {
   const updated = await updateContainerApi(id, { title: newTitle });
-  const idx = favoritesState.containers.findIndex((c) => c.id === id);
-  if (idx !== -1) {
-    favoritesState.containers[idx].title = updated.title;
-  }
+  updateState({
+    containers: state.containers.map((c) => (c.id === id ? { ...c, title: updated.title } : c)),
+  });
 }
 
 export async function deleteDivider(id: string): Promise<void> {
   await deleteContainerApi(id);
-  favoritesState.containers = favoritesState.containers.filter((c) => c.id !== id);
+  updateState({ containers: state.containers.filter((c) => c.id !== id) });
 }
 
 export async function reorderDividers(orderedIds: string[]): Promise<void> {
   await reorderContainersApi(orderedIds);
-  favoritesState.containers.sort(
+  const sorted = [...state.containers].sort(
     (a, b) => orderedIds.indexOf(a.id) - orderedIds.indexOf(b.id)
   );
+  updateState({ containers: sorted });
 }
 
 export async function moveItem(favoriteId: string, targetContainerId: string): Promise<void> {
   await moveFavoriteItemApi(favoriteId, targetContainerId);
 
-  // Update in local state
-  let foundItem: any = null;
-  for (const c of favoritesState.containers) {
+  let foundItem: FavoriteContainer['items'][number] | null = null;
+  const stripped = state.containers.map((c) => {
     const idx = c.items.findIndex((item) => item.id === favoriteId);
     if (idx !== -1) {
-      foundItem = c.items.splice(idx, 1)[0];
-      break;
+      foundItem = { ...c.items[idx], containerId: targetContainerId };
+      return { ...c, items: c.items.filter((_, i) => i !== idx) };
     }
-  }
+    return c;
+  });
 
   if (foundItem) {
-    foundItem.containerId = targetContainerId;
-    const dest = favoritesState.containers.find((c) => c.id === targetContainerId);
-    if (dest) {
-      dest.items.push(foundItem);
-    }
+    const moved = foundItem;
+    updateState({
+      containers: stripped.map((c) =>
+        c.id === targetContainerId ? { ...c, items: [...c.items, moved] } : c
+      ),
+    });
   }
 }
