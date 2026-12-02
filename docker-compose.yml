@@ -16,8 +16,7 @@ services:
       - MUSIC_DIR=/music
       - DATA_DIR=/data
     volumes:
-      # Sostituisci il percorso host con la cartella della tua musica sulla ZimaBlade
-      - /path/to/my/music:/music:ro
+      - ${HOST_MUSIC_DIR:-/path/to/my/music}:/music:ro
       # Volume persistente per il database SQLite e le copertine
       - ./data:/data
     healthcheck:
