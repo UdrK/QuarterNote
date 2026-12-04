@@ -37,7 +37,8 @@
     "config": "CONFIG",
     "search": "SEARCH",
     "queue": "QUEUE",
-    "crt": "CRT"
+    "crt": "CRT",
+    "playPause": "PLAY/PAUSE"
   },
   "player": {
     "consoleTitle": "┌──[ QN-TUI AUDIO CONSOLE ]",

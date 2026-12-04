@@ -37,7 +37,8 @@
     "config": "CONFIG",
     "search": "CERCA",
     "queue": "CODA",
-    "crt": "CRT"
+    "crt": "CRT",
+    "playPause": "PLAY/PAUSE"
   },
   "player": {
     "consoleTitle": "┌──[ CONSOLE AUDIO QN-TUI ]",
