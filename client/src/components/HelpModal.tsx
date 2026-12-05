@@ -1,4 +1,4 @@
-import { TuiHelpModal, type HelpShortcutItem } from '@udrk/retro-ui';
+import { TuiAsciiArt, TuiHelpModal, type HelpShortcutItem } from '@udrk/retro-ui';
 import { useI18n } from '../i18n';
 
 export interface HelpModalProps {
@@ -41,13 +41,7 @@ export function HelpModal({ open, onClose }: HelpModalProps) {
       closeLabel={t('help.close')}
       shortcuts={SHORTCUTS}
       className="max-w-2xl"
-      banner={
-        <div className="flex justify-center overflow-x-auto py-1">
-          <pre className="text-theme-accent text-[10px] leading-none font-mono text-left inline-block select-none font-bold">
-            {ASCII_BANNER}
-          </pre>
-        </div>
-      }
+      banner={<TuiAsciiArt fontSize="10px">{ASCII_BANNER}</TuiAsciiArt>}
       onClose={onClose}
     />
   );

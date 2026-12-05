@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TuiButton } from '@udrk/retro-ui';
 import type { Track } from '@quarter-note/shared';
 import { formatTime, playerActions, usePlayerState } from '../stores/player';
 import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
@@ -201,16 +202,17 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
                   &gt; {track.title}
                 </p>
               </div>
-              <button
+              <TuiButton
                 type="button"
+                variant="ghost"
                 onClick={(e) => {
                   e.stopPropagation();
                   setShowMobileActions(false);
                 }}
-                className="bbs-btn py-0.5 px-1.5 text-xs border-theme-border-dim shrink-0"
+                className="py-0.5 px-1.5 text-xs shrink-0"
               >
                 [X]
-              </button>
+              </TuiButton>
             </div>
 
             <div className="p-2 space-y-1.5 bg-theme-surface">

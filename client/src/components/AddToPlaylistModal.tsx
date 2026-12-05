@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { TuiButton } from '@udrk/retro-ui';
 import type { Playlist, Track } from '@quarter-note/shared';
 import { addTracksToPlaylist, createPlaylist, fetchPlaylists } from '../api/client';
 
@@ -61,13 +62,14 @@ export function AddToPlaylistModal({ track, onClose }: AddToPlaylistModalProps) 
               &gt; {track.title}
             </p>
           </div>
-          <button
+          <TuiButton
             type="button"
+            variant="ghost"
             onClick={onClose}
-            className="bbs-btn py-0.5 px-1.5 text-xs border-theme-border-dim"
+            className="py-0.5 px-1.5 text-xs"
           >
             [X]
-          </button>
+          </TuiButton>
         </div>
 
         <div className="p-3 border-b border-theme-border-subtle bg-theme-surface">
@@ -79,13 +81,14 @@ export function AddToPlaylistModal({ track, onClose }: AddToPlaylistModalProps) 
               placeholder="New playlist name..."
               className="flex-1 bg-theme-bg text-xs text-theme-highlight px-2.5 py-1.5 border border-theme-border-dim focus:outline-none focus:border-theme-accent"
             />
-            <button
+            <TuiButton
               type="submit"
+              variant="accent"
               disabled={!newName.trim() || isCreating}
-              className="bbs-btn py-1.5 px-3 text-xs bg-theme-panel text-theme-accent hover:bg-theme-accent hover:text-theme-accent-contrast disabled:opacity-40"
+              className="py-1.5 px-3 text-xs"
             >
               [+ CREATE]
-            </button>
+            </TuiButton>
           </form>
         </div>
 

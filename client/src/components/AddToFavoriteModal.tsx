@@ -1,4 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { TuiButton } from '@udrk/retro-ui';
 import {
   clearPendingAdd,
   createDivider,
@@ -73,13 +74,14 @@ export function AddToFavoriteModal() {
               &gt; {t('favorites.moveTitle')}
             </p>
           </div>
-          <button
+          <TuiButton
             type="button"
+            variant="ghost"
             onClick={clearPendingAdd}
-            className="bbs-btn py-0.5 px-1.5 text-xs border-theme-border-dim shrink-0"
+            className="py-0.5 px-1.5 text-xs shrink-0"
           >
             [X]
-          </button>
+          </TuiButton>
         </div>
 
         <div className="p-3 border-b border-theme-border-subtle bg-theme-surface">
@@ -91,13 +93,14 @@ export function AddToFavoriteModal() {
               placeholder={t('favorites.newCategoryPlaceholder')}
               className="flex-1 min-w-0 bg-theme-bg text-xs text-theme-highlight px-2.5 py-1.5 border border-theme-border-dim focus:outline-none focus:border-theme-accent"
             />
-            <button
+            <TuiButton
               type="submit"
+              variant="accent"
               disabled={!newName.trim() || isCreating}
-              className="bbs-btn py-1.5 px-3 text-xs bg-theme-panel text-theme-accent hover:bg-theme-accent hover:text-theme-accent-contrast disabled:opacity-40 shrink-0"
+              className="py-1.5 px-3 text-xs shrink-0"
             >
               {t('favorites.createBtn')}
-            </button>
+            </TuiButton>
           </form>
         </div>
 

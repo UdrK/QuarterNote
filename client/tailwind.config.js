@@ -8,8 +8,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        mono: ['"Consolas"', '"Courier New"', 'Monaco', 'monospace'],
-        sans: ['"Consolas"', '"Courier New"', 'Monaco', 'monospace'],
+        mono: ['var(--theme-font-mono)'],
+        sans: ['var(--theme-font-mono)'],
       },
       colors: {
         theme: {

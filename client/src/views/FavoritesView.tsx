@@ -1,6 +1,6 @@
 import { useEffect, useState, type DragEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { TuiWindow } from '@udrk/retro-ui';
+import { TuiButton, TuiWindow } from '@udrk/retro-ui';
 import type { FavoriteContainer, FavoriteItem } from '@quarter-note/shared';
 import {
   createDivider,
@@ -220,13 +220,14 @@ export function FavoritesView() {
                 <h3 className="text-xs font-bold text-theme-header-fg">
                   ■ [ {t('favorites.moveTitle')} ]
                 </h3>
-                <button
+                <TuiButton
                   type="button"
+                  variant="ghost"
                   onClick={() => setMovingItemState(null)}
-                  className="bbs-btn py-0.5 px-1.5 text-xs border-theme-border-dim"
+                  className="py-0.5 px-1.5 text-xs"
                 >
                   [X]
-                </button>
+                </TuiButton>
               </div>
               <div className="p-2 space-y-1 bg-theme-surface max-h-72 overflow-y-auto">
                 {favorites.containers
