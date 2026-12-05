@@ -1,7 +1,6 @@
 # Architecture & Modularity: Quarter Note ♩
 
 > **Quarter Note** is a minimal, blazing-fast, self-hosted music streamer designed for local home networks (ZimaBlade, CasaOS, Docker) featuring an authentic retro BBS / curses TUI aesthetic.
-> This document adheres to the [Self-Hosting Digital Independence Manifesto](file:///C:/Users/costa/.agents/MANIFESTO.md) and [Agent Rules](file:///C:/Users/costa/.agents/rules/digital-independence.md).
 
 ---
 
@@ -9,11 +8,11 @@
 
 ```mermaid
 flowchart TD
-    subgraph Presentation ["Presentation Layer (Vue 3 + Tailwind CSS)"]
-        UI["Windowed TUI (TuiWindow, TuiFrame)"]
-        Theme["Theme Provider (useTheme: Cyan, Green, Amber, Win98)"]
-        I18n["Micro-i18n Engine (en.json, it.json)"]
-        AudioEng["HTML5 Audio Engine (usePlayerStore)"]
+    subgraph Presentation ["Presentation Layer (React + @udrk/retro-ui)"]
+        UI["Windowed TUI (@udrk/retro-ui + views/*.tsx)"]
+        Theme["Theme Provider (@udrk/retro-ui useTheme)"]
+        I18n["i18n Engine (en.json, it.json)"]
+        AudioEng["HTML5 Audio & Favorites Stores (stores/player.ts, favorites.ts)"]
     end
 
     subgraph Core ["Core / API Layer (Fastify + TypeScript)"]
@@ -46,7 +45,7 @@ flowchart TD
    - Purely declarative components wrapped in `<TuiWindow>` frames.
    - **Theme-Decoupled**: Zero hardcoded hex colors; styling is driven by CSS semantic theme tokens (`var(--theme-bg)`, `var(--theme-accent)`, `var(--theme-border)`).
    - **i18n-Ready**: Zero hardcoded text in components; all user-facing strings are resolved via `t('key')` from `locales/en.json` and `locales/it.json`.
-   - **Compact Modules**: View and sub-components are kept under 250 lines (e.g. `FavoriteContainerBox.vue`, `FavoriteTrackRow.vue`, `FavoriteMediaCard.vue`).
+   - **Compact Modules**: View and sub-components are kept under 250 lines (e.g. `FavoriteContainerBox.tsx`, `FavoriteTrackRow.tsx`, `FavoriteMediaCard.tsx`).
 
 2. **Core / API (`server/src/routes/` & `server/src/scanner/`)**:
    - Manages asynchronous library scanning, HTTP 206 Partial Content Range streaming, and Fastify route plugins.
@@ -63,25 +62,7 @@ flowchart TD
 Quarter Note is designed with clear extension points to allow adding new capabilities without refactoring the core:
 
 ### Extension Point 1: Adding a New Retro UI Theme
-1. Open `client/src/assets/main.css` and declare a new theme block:
-   ```css
-   [data-theme="cga"] {
-     --theme-bg: #000000;
-     --theme-panel: #000055;
-     --theme-border: #ff55ff;
-     --theme-accent: #55ffff;
-     --theme-text: #ffffff;
-     --theme-highlight: #ffff55;
-     ...
-   }
-   ```
-2. Register the theme in `client/src/composables/useTheme.ts`:
-   ```typescript
-   export const availableThemes: ThemeOption[] = [
-     ...,
-     { id: 'cga', name: 'CGA 4-Color (Cyan/Magenta)', tag: 'CGA' }
-   ];
-   ```
+Themes (`--theme-*` tokens) and `useTheme` are provided by `@udrk/retro-ui`. Add new shared themes there, or add app-specific CSS overrides in `client/src/assets/main.css`.
 
 ### Extension Point 2: Adding a New Language / Translation
 1. Create a new dictionary file `client/src/i18n/locales/<lang>.json` copying the keys from `en.json`.
@@ -102,9 +83,8 @@ Quarter Note is designed with clear extension points to allow adding new capabil
 2. Ensure `stream.ts` maps the appropriate MIME type for the extension.
 
 ### Extension Point 5: Adding a New TUI Screen
-1. Create `client/src/views/<Feature>View.vue` wrapped in `<TuiWindow title="..." hotkey="F7">`.
-2. Register the route in `client/src/router/index.ts`.
-3. Add the hotkey handler in `client/src/App.vue`.
+1. Create `client/src/views/<Feature>View.tsx` using `@udrk/retro-ui` primitives.
+2. Register the route (`react-router-dom`) and hotkey handler in `client/src/App.tsx`, and add the navigation entry in `client/src/components/Sidebar.tsx`.
 
 ---
 
