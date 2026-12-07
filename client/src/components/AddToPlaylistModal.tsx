@@ -58,7 +58,7 @@ export function AddToPlaylistModal({ track, onClose }: AddToPlaylistModalProps) 
         <div className="px-4 py-2 border-b border-theme-border-dim bg-theme-header-bg flex items-center justify-between">
           <div>
             <h3 className="text-xs font-bold text-theme-header-fg">■ [ ADD TO PLAYLIST ]</h3>
-            <p className="text-[10px] text-theme-header-fg/80 truncate max-w-[240px]">
+            <p className="text-[10px] text-theme-header-fg opacity-80 truncate max-w-[240px]">
               &gt; {track.title}
             </p>
           </div>
@@ -103,13 +103,13 @@ export function AddToPlaylistModal({ track, onClose }: AddToPlaylistModalProps) 
                 key={pl.id}
                 type="button"
                 onClick={() => void handleAddTo(pl.id)}
-                className="w-full flex items-center justify-between px-2.5 py-2 text-xs text-theme-text border border-theme-border-subtle hover:bg-theme-active-bg hover:border-theme-accent hover:text-white transition-colors group cursor-pointer"
+                className="w-full flex items-center justify-between px-2.5 py-2 text-xs text-theme-text border border-theme-border-subtle hover:bg-theme-active-bg hover:border-theme-accent hover:text-theme-text-bright transition-colors group cursor-pointer"
               >
                 <span className="truncate">&gt; {pl.name}</span>
                 {addedTo === pl.id ? (
                   <span className="text-theme-success font-bold">[✓ ADDED]</span>
                 ) : (
-                  <span className="text-[10px] text-theme-text-dim group-hover:text-white/80">
+                  <span className="text-[10px] text-theme-text-dim group-hover:text-theme-text-bright group-hover:opacity-80">
                     [{pl.trackCount} tracks]
                   </span>
                 )}

@@ -230,7 +230,7 @@ export function Player() {
               className={`px-3 sm:px-4 py-1 md:py-0.5 text-xs font-extrabold border-2 transition-all cursor-pointer ${
                 player.isPlaying
                   ? 'bg-theme-highlight text-black border-theme-highlight'
-                  : 'bg-theme-success text-black border-theme-success'
+                  : 'bg-theme-success text-theme-accent-contrast border-theme-success'
               }`}
               title={player.isPlaying ? 'Pause (Space)' : 'Play (Space)'}
             >
@@ -277,7 +277,7 @@ export function Player() {
                 onChange={(e) => playerActions.seek(parseFloat(e.target.value))}
                 className="w-full h-1.5 cursor-pointer"
               />
-              <div className="hidden md:flex w-full justify-between text-[8px] text-theme-accent/70 font-mono tracking-tighter mt-0.5">
+              <div className="hidden md:flex w-full justify-between text-[8px] text-theme-accent opacity-70 font-mono tracking-tighter mt-0.5">
                 <span>[{asciiBar}]</span>
                 <span className="text-theme-text-dim">
                   {Math.round((current / total) * 100)}%

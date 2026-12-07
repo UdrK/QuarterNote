@@ -237,7 +237,7 @@ export function FavoritesView() {
                       key={target.id}
                       type="button"
                       onClick={() => void confirmMoveToContainer(target.id)}
-                      className="w-full flex items-center justify-between px-3 py-2 text-xs text-theme-text border border-theme-border-subtle hover:bg-theme-active-bg hover:border-theme-accent hover:text-white transition-colors cursor-pointer"
+                      className="w-full flex items-center justify-between px-3 py-2 text-xs text-theme-text border border-theme-border-subtle hover:bg-theme-active-bg hover:border-theme-accent hover:text-theme-text-bright transition-colors cursor-pointer"
                     >
                       <span className="font-bold uppercase truncate">&gt; {target.title}</span>
                       <span className="text-[10px] text-theme-text-dim shrink-0 ml-2">

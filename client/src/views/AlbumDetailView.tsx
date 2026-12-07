@@ -62,7 +62,7 @@ export function AlbumDetailView() {
 
         {album && (
           <div className="border border-theme-border-dim bg-theme-panel p-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
-            <div className="w-32 h-32 sm:w-36 sm:h-36 bg-black border-2 border-theme-border overflow-hidden shrink-0">
+            <div className="w-32 h-32 sm:w-36 sm:h-36 bg-theme-card border-2 border-theme-border overflow-hidden shrink-0">
               <img
                 src={album.coverUrl}
                 alt={album.title}
@@ -100,7 +100,7 @@ export function AlbumDetailView() {
                 <button
                   type="button"
                   onClick={playAll}
-                  className="bg-theme-success hover:opacity-90 text-white font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer"
+                  className="bg-theme-success hover:opacity-90 text-theme-accent-contrast font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer"
                 >
                   <span>[ ▶ PLAY ALL ]</span>
                 </button>
@@ -116,7 +116,7 @@ export function AlbumDetailView() {
                   onClick={() => void toggleFavorite('album', album.id)}
                   className={`px-3 py-1 text-xs font-bold border transition-colors cursor-pointer ${
                     albumFav
-                      ? 'bg-theme-danger text-white border-theme-danger'
+                      ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
                       : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-accent hover:text-theme-accent'
                   }`}
                 >

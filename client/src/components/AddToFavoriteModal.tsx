@@ -119,7 +119,7 @@ export function AddToFavoriteModal() {
                 key={container.id}
                 type="button"
                 onClick={() => void handleAddTo(container.id)}
-                className="w-full flex items-center justify-between px-2.5 py-2 text-xs text-theme-text border border-theme-border-subtle hover:bg-theme-active-bg hover:border-theme-accent hover:text-white transition-colors group cursor-pointer"
+                className="w-full flex items-center justify-between px-2.5 py-2 text-xs text-theme-text border border-theme-border-subtle hover:bg-theme-active-bg hover:border-theme-accent hover:text-theme-text-bright transition-colors group cursor-pointer"
               >
                 <span className="font-bold uppercase truncate">&gt; {container.title}</span>
                 {addedTo === container.id ? (
@@ -127,7 +127,7 @@ export function AddToFavoriteModal() {
                     {t('favorites.added')}
                   </span>
                 ) : (
-                  <span className="text-[10px] text-theme-text-dim group-hover:text-white/80 shrink-0 ml-2">
+                  <span className="text-[10px] text-theme-text-dim group-hover:text-theme-text-bright group-hover:opacity-80 shrink-0 ml-2">
                     [{container.items.length}]
                   </span>
                 )}

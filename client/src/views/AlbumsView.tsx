@@ -64,7 +64,7 @@ export function AlbumsView() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center flex-1 min-w-0 bg-theme-bg border border-theme-border/60 px-2 py-1 sm:py-0.5 focus-within:border-theme-highlight">
+            <div className="flex items-center flex-1 min-w-0 bg-theme-bg border border-theme-border-dim px-2 py-1 sm:py-0.5 focus-within:border-theme-highlight">
               <span className="text-theme-accent text-xs font-bold mr-1.5 shrink-0">
                 &gt; SEARCH:
               </span>
@@ -73,7 +73,7 @@ export function AlbumsView() {
                 onChange={(e) => setFilterText(e.target.value)}
                 type="text"
                 placeholder="Filter title/artist..."
-                className="bg-transparent text-xs text-theme-highlight placeholder-theme-text-dim/60 focus:outline-none w-full min-w-0 sm:w-44 font-mono"
+                className="bg-transparent text-xs text-theme-highlight placeholder-theme-text-dim focus:outline-none w-full min-w-0 sm:w-44 font-mono"
               />
               {filterText && (
                 <button
@@ -89,7 +89,7 @@ export function AlbumsView() {
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as 'title' | 'artist' | 'year')}
-              className="bg-theme-bg border border-theme-border/60 text-xs text-theme-highlight px-2 py-1 sm:py-0.5 focus:outline-none focus:border-theme-accent cursor-pointer font-mono shrink-0"
+              className="bg-theme-bg border border-theme-border-dim text-xs text-theme-highlight px-2 py-1 sm:py-0.5 focus:outline-none focus:border-theme-accent cursor-pointer font-mono shrink-0"
             >
               <option value="title">[SORT: TITLE]</option>
               <option value="artist">[SORT: ARTIST]</option>
@@ -127,7 +127,7 @@ export function AlbumsView() {
                         e.stopPropagation();
                         void toggleFavorite('album', album.id);
                       }}
-                      className={`absolute top-1 right-1 text-xs font-bold z-10 transition-colors cursor-pointer bg-theme-bg/85 md:bg-transparent px-0.5 md:px-0 ${
+                      className={`absolute top-1 right-1 text-xs font-bold z-10 transition-colors cursor-pointer bg-theme-bg md:bg-transparent px-0.5 md:px-0 ${
                         fav
                           ? 'text-theme-danger'
                           : 'text-theme-text hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'

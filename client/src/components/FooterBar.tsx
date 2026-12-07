@@ -96,7 +96,7 @@ export function FooterBar({
 
   return (
     <>
-      <nav className="flex md:hidden h-9 bg-theme-panel border-t border-theme-border/60 shrink-0 select-none font-mono text-[10px]">
+      <nav className="flex md:hidden h-9 bg-theme-panel border-t border-theme-border-dim shrink-0 select-none font-mono text-[10px]">
         {mobileTabs.map((tab) => {
           const active = location.pathname.startsWith(tab.path);
           return (

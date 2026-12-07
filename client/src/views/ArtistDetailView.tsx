@@ -94,7 +94,7 @@ export function ArtistDetailView() {
         {artist && (
           <div className="border border-theme-border-dim bg-theme-panel p-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
             <div className="relative group shrink-0">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 bg-black border-2 border-theme-border overflow-hidden">
+              <div className="w-24 h-24 sm:w-28 sm:h-28 bg-theme-card border-2 border-theme-border overflow-hidden">
                 <img
                   src={artistImageUrl}
                   alt={artist.name}
@@ -123,7 +123,7 @@ export function ArtistDetailView() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
                 type="button"
-                className="md:hidden absolute bottom-1 right-1 bg-theme-bg/90 text-theme-accent border border-theme-accent px-1.5 py-0.5 text-[9px] font-bold flex items-center gap-1 cursor-pointer"
+                className="md:hidden absolute bottom-1 right-1 bg-theme-bg text-theme-accent border border-theme-accent px-1.5 py-0.5 text-[9px] font-bold flex items-center gap-1 cursor-pointer"
                 title="Change artist photo"
               >
                 {isUploading ? (
@@ -154,7 +154,7 @@ export function ArtistDetailView() {
                 <button
                   type="button"
                   onClick={playAll}
-                  className="bg-theme-success hover:opacity-90 text-white font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer"
+                  className="bg-theme-success hover:opacity-90 text-theme-accent-contrast font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer"
                 >
                   <span>[ ▶ PLAY ALL ]</span>
                 </button>
@@ -164,7 +164,7 @@ export function ArtistDetailView() {
                   onClick={() => void toggleFavorite('artist', artist.id)}
                   className={`px-3 py-1 text-xs font-bold border transition-colors cursor-pointer ${
                     artistFav
-                      ? 'bg-theme-danger text-white border-theme-danger'
+                      ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
                       : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-accent hover:text-theme-accent'
                   }`}
                 >
@@ -191,7 +191,7 @@ export function ArtistDetailView() {
                     onClick={() => navigate(`/albums/${alb.id}`)}
                     className="group p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-active-bg transition-colors cursor-pointer relative"
                   >
-                    <div className="relative aspect-square bg-black border border-theme-border-dim group-hover:border-theme-accent overflow-hidden mb-1.5">
+                    <div className="relative aspect-square bg-theme-card border border-theme-border-dim group-hover:border-theme-accent overflow-hidden mb-1.5">
                       <img
                         src={alb.coverUrl}
                         alt={alb.title}
@@ -204,7 +204,7 @@ export function ArtistDetailView() {
                           e.stopPropagation();
                           void toggleFavorite('album', alb.id);
                         }}
-                        className={`absolute top-1 right-1 text-xs font-bold z-10 transition-colors cursor-pointer bg-theme-bg/85 md:bg-transparent px-0.5 md:px-0 ${
+                        className={`absolute top-1 right-1 text-xs font-bold z-10 transition-colors cursor-pointer bg-theme-bg md:bg-transparent px-0.5 md:px-0 ${
                           albFav
                             ? 'text-theme-danger'
                             : 'text-theme-text hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
@@ -214,7 +214,7 @@ export function ArtistDetailView() {
                         <span>{albFav ? '[★]' : '[☆]'}</span>
                       </button>
                     </div>
-                    <p className="text-xs font-bold text-theme-text group-hover:text-white truncate transition-colors">
+                    <p className="text-xs font-bold text-theme-text group-hover:text-theme-text-bright truncate transition-colors">
                       {alb.title}
                     </p>
                     <p className="text-[10px] text-theme-text-dim">YEAR: {alb.year || 'N/A'}</p>

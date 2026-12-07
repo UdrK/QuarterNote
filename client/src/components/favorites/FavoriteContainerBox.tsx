@@ -83,7 +83,7 @@ export function FavoriteContainerBox({
           className={`flex-grow border-t ${
             isDragOver
               ? 'border-theme-accent'
-              : 'border-theme-border-dim group-hover/divider:border-theme-accent/60'
+              : 'border-theme-border-dim group-hover/divider:border-theme-accent'
           }`}
         />
 
@@ -158,7 +158,7 @@ export function FavoriteContainerBox({
           className={`flex-grow border-t ${
             isDragOver
               ? 'border-theme-accent'
-              : 'border-theme-border-dim group-hover/divider:border-theme-accent/60'
+              : 'border-theme-border-dim group-hover/divider:border-theme-accent'
           }`}
         />
       </div>

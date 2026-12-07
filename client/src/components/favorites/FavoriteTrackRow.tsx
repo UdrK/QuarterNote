@@ -51,14 +51,14 @@ export function FavoriteTrackRow({
           onClick={() => onPlay(item)}
           className="flex items-center gap-2 min-w-0 flex-1 cursor-pointer"
         >
-          <span className="w-5 text-center text-theme-text-dim group-hover:text-white text-[10px]">
+          <span className="w-5 text-center text-theme-text-dim group-hover:text-theme-text-bright text-[10px]">
             {String(index + 1).padStart(2, '0')}.
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-bold text-theme-text group-hover:text-white truncate">
+            <p className="font-bold text-theme-text group-hover:text-theme-text-bright truncate">
               {item.track?.title || 'Track'}
             </p>
-            <p className="text-[9px] text-theme-accent group-hover:text-white/80 opacity-80 truncate">
+            <p className="text-[9px] text-theme-accent group-hover:text-theme-text-bright opacity-80 truncate">
               {item.track?.artistName} • {item.track?.albumTitle}
             </p>
           </div>

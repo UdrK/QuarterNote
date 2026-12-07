@@ -31,12 +31,12 @@ export function FavoriteMediaCard({
 }: FavoriteMediaCardProps) {
   const { t } = useI18n();
 
-  const badgeBg =
+  const badgeStyle =
     item.itemType === 'artist'
-      ? 'bg-[#00ffff]'
+      ? 'bg-theme-accent text-theme-accent-contrast'
       : item.itemType === 'album'
-      ? 'bg-[#ffff00]'
-      : 'bg-[#00ff66]';
+      ? 'bg-theme-highlight text-black'
+      : 'bg-theme-success text-theme-accent-contrast';
 
   const badgeText =
     item.itemType === 'artist'
@@ -63,7 +63,7 @@ export function FavoriteMediaCard({
           >
             [::]
           </span>
-          <span className={`text-[8px] font-bold px-1 text-black uppercase ${badgeBg}`}>
+          <span className={`text-[8px] font-bold px-1 uppercase ${badgeStyle}`}>
             {badgeText}
           </span>
         </div>
@@ -163,7 +163,7 @@ export function FavoriteMediaCard({
                 e.stopPropagation();
                 onPlayPlaylist(item.itemId);
               }}
-              className="absolute bottom-1 right-1 bg-theme-success text-black font-bold px-1.5 py-0.5 md:px-1 md:py-0 text-[9px] md:text-[8px] opacity-95 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer"
+              className="absolute bottom-1 right-1 bg-theme-success text-theme-accent-contrast font-bold px-1.5 py-0.5 md:px-1 md:py-0 text-[9px] md:text-[8px] opacity-95 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer"
               title={t('favorites.playPlaylist')}
             >
               [▶]

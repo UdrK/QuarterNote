@@ -29,7 +29,7 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
       className={`group flex items-center justify-between px-2 py-1.5 md:py-1 text-xs select-none transition-colors border-b border-theme-border-subtle font-mono cursor-pointer ${
         isCurrent
           ? 'bg-theme-accent text-theme-accent-contrast font-extrabold border-theme-accent'
-          : 'text-theme-text hover:bg-theme-active-bg hover:text-white'
+          : 'text-theme-text hover:bg-theme-active-bg hover:text-theme-text-bright'
       }`}
     >
       <div
@@ -40,7 +40,7 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
           className={`w-6 sm:w-7 text-center font-mono text-[10px] shrink-0 ${
             isCurrent
               ? 'text-theme-accent-contrast font-extrabold'
-              : 'text-theme-text-dim group-hover:text-white'
+              : 'text-theme-text-dim group-hover:text-theme-text-bright'
           }`}
         >
           {isCurrent ? (
@@ -58,7 +58,9 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
         <div className="min-w-0 flex-1 flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
           <p
             className={`font-bold truncate ${
-              isCurrent ? 'text-theme-accent-contrast' : 'text-theme-text group-hover:text-white'
+              isCurrent
+                ? 'text-theme-accent-contrast'
+                : 'text-theme-text group-hover:text-theme-text-bright'
             }`}
           >
             {track.title}
@@ -66,8 +68,8 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
           <p
             className={`text-[10px] truncate ${
               isCurrent
-                ? 'text-theme-accent-contrast/80'
-                : 'text-theme-accent group-hover:text-white/80 opacity-85'
+                ? 'text-theme-accent-contrast opacity-80'
+                : 'text-theme-accent group-hover:text-theme-text-bright opacity-85'
             }`}
           >
             {track.artistName}
@@ -78,8 +80,8 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
           <div
             className={`hidden md:block w-1/4 min-w-0 truncate text-[10px] ${
               isCurrent
-                ? 'text-theme-accent-contrast/80'
-                : 'text-theme-text-dim group-hover:text-white/70'
+                ? 'text-theme-accent-contrast opacity-80'
+                : 'text-theme-text-dim group-hover:text-theme-text-bright group-hover:opacity-70'
             }`}
           >
             [{track.albumTitle}]
@@ -148,8 +150,8 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
                 ? 'text-theme-accent-contrast'
                 : 'text-theme-danger'
               : isCurrent
-              ? 'text-theme-accent-contrast/60'
-              : 'text-theme-text-dim hover:text-theme-danger opacity-75 md:opacity-40 md:group-hover:opacity-100 group-hover:text-white/70'
+              ? 'text-theme-accent-contrast opacity-60'
+              : 'text-theme-text-dim hover:text-theme-danger opacity-75 md:opacity-40 md:group-hover:opacity-100 group-hover:text-theme-text-bright'
           }`}
           title={fav ? 'Remove from favorites' : 'Add to favorites'}
         >
@@ -160,7 +162,7 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
           className={`w-10 sm:w-11 text-right font-mono text-[10px] tabular-nums ${
             isCurrent
               ? 'text-theme-accent-contrast'
-              : 'text-theme-text-dim group-hover:text-white/80'
+              : 'text-theme-text-dim group-hover:text-theme-text-bright group-hover:opacity-80'
           }`}
         >
           {formatTime(track.duration)}

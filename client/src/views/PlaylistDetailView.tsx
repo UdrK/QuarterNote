@@ -125,7 +125,7 @@ export function PlaylistDetailView() {
         {playlist && (
           <div className="border border-theme-border-dim bg-theme-panel p-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
             <div className="relative group shrink-0">
-              <div className="w-28 h-28 sm:w-32 sm:h-32 bg-black border-2 border-theme-border overflow-hidden">
+              <div className="w-28 h-28 sm:w-32 sm:h-32 bg-theme-card border-2 border-theme-border overflow-hidden">
                 <img
                   src={playlistCoverUrl}
                   alt={playlist.name}
@@ -154,7 +154,7 @@ export function PlaylistDetailView() {
                 onClick={() => fileInputRef.current?.click()}
                 disabled={isUploading}
                 type="button"
-                className="md:hidden absolute bottom-1 right-1 bg-theme-bg/90 text-theme-accent border border-theme-accent px-1.5 py-0.5 text-[9px] font-bold flex items-center gap-1 cursor-pointer"
+                className="md:hidden absolute bottom-1 right-1 bg-theme-bg text-theme-accent border border-theme-accent px-1.5 py-0.5 text-[9px] font-bold flex items-center gap-1 cursor-pointer"
                 title="Change playlist cover"
               >
                 {isUploading ? (
@@ -189,7 +189,7 @@ export function PlaylistDetailView() {
                   type="button"
                   onClick={playAll}
                   disabled={rawTracks.length === 0}
-                  className="bg-theme-success hover:opacity-90 text-white font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer disabled:opacity-40"
+                  className="bg-theme-success hover:opacity-90 text-theme-accent-contrast font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer disabled:opacity-40"
                 >
                   <span>[ ▶ PLAY ]</span>
                 </button>
@@ -206,7 +206,7 @@ export function PlaylistDetailView() {
                   onClick={() => void toggleFavorite('playlist', playlist.id)}
                   className={`px-3 py-1 text-xs font-bold border transition-colors cursor-pointer ${
                     plFav
-                      ? 'bg-theme-danger text-white border-theme-danger'
+                      ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
                       : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-danger hover:text-theme-danger'
                   }`}
                 >
@@ -215,7 +215,7 @@ export function PlaylistDetailView() {
                 <button
                   type="button"
                   onClick={() => void handleDelete()}
-                  className="bg-theme-panel hover:bg-theme-danger hover:text-white text-theme-danger px-3 py-1 text-xs font-bold border border-theme-danger/40 transition-colors cursor-pointer"
+                  className="bg-theme-panel hover:bg-theme-danger hover:text-theme-accent-contrast text-theme-danger px-3 py-1 text-xs font-bold border border-theme-danger transition-colors cursor-pointer"
                   title="Delete playlist"
                 >
                   <span>[DELETE]</span>
@@ -248,7 +248,7 @@ export function PlaylistDetailView() {
                   <button
                     type="button"
                     onClick={() => void handleRemove(pt.id)}
-                    className="text-theme-text-dim hover:text-theme-danger text-xs font-bold px-2 py-1 mr-1 cursor-pointer group-hover:text-white/70"
+                    className="text-theme-text-dim hover:text-theme-danger text-xs font-bold px-2 py-1 mr-1 cursor-pointer group-hover:text-theme-text-bright group-hover:opacity-70"
                     title="Remove from playlist"
                   >
                     [X]

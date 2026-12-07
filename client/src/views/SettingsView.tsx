@@ -207,7 +207,7 @@ export function SettingsView() {
             <code className="text-theme-highlight">/music</code>).
           </p>
 
-          <div className="flex items-center bg-theme-bg border border-theme-border/60 px-2 py-1 focus-within:border-theme-highlight">
+          <div className="flex items-center bg-theme-bg border border-theme-border-dim px-2 py-1 focus-within:border-theme-highlight">
             <span className="text-theme-accent text-xs font-bold mr-2">&gt; PATH:</span>
             <input
               value={musicDirInput}
@@ -232,7 +232,7 @@ export function SettingsView() {
               type="button"
               onClick={() => void handleSave(true)}
               disabled={isSaving || !musicDirInput.trim()}
-              className="bg-theme-success hover:opacity-90 text-black font-extrabold py-1 px-3 text-xs border border-theme-success transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-40"
+              className="bg-theme-success hover:opacity-90 text-theme-accent-contrast font-extrabold py-1 px-3 text-xs border border-theme-success transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-40"
             >
               <RefreshCw className={`w-3 h-3 ${isSaving ? 'animate-spin' : ''}`} />
               <span>{t('settings.rescanNow')}</span>

@@ -52,7 +52,7 @@ export function ArtistsView() {
             &gt; Select an artist to browse their discography (Hotkey: [F2] or [1])
           </div>
 
-          <div className="flex items-center bg-theme-bg border border-theme-border/60 px-2 py-1 sm:py-0.5 focus-within:border-theme-highlight">
+          <div className="flex items-center bg-theme-bg border border-theme-border-dim px-2 py-1 sm:py-0.5 focus-within:border-theme-highlight">
             <span className="text-theme-accent text-xs font-bold mr-1.5 shrink-0">
               &gt; FILTER:
             </span>
@@ -61,7 +61,7 @@ export function ArtistsView() {
               onChange={(e) => setFilterText(e.target.value)}
               type="text"
               placeholder="Artist name..."
-              className="bg-transparent text-xs text-theme-highlight placeholder-theme-text-dim/60 focus:outline-none w-full min-w-0 sm:w-48 font-mono"
+              className="bg-transparent text-xs text-theme-highlight placeholder-theme-text-dim focus:outline-none w-full min-w-0 sm:w-48 font-mono"
             />
             {filterText && (
               <button
@@ -93,7 +93,7 @@ export function ArtistsView() {
                   <button
                     type="button"
                     onClick={(e) => void handleToggleFavorite(e, artist.id)}
-                    className={`absolute top-1.5 right-1.5 text-xs font-bold z-10 transition-colors cursor-pointer bg-theme-panel/85 md:bg-transparent px-0.5 md:px-0 ${
+                    className={`absolute top-1.5 right-1.5 text-xs font-bold z-10 transition-colors cursor-pointer bg-theme-panel md:bg-transparent px-0.5 md:px-0 ${
                       fav
                         ? 'text-theme-danger'
                         : 'text-theme-text hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
