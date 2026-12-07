@@ -63,7 +63,7 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(function Header(
             aria-label={t('header.menu')}
             title={t('header.menu')}
           >
-            {mobileMenuOpen ? '[X]' : '[≡]'}
+            {mobileMenuOpen ? 'X' : 'NAV'}
           </TuiButton>
 
           <span className="tui-header-brand hidden sm:inline-flex">┌─[ QN-TUI ]</span>
