@@ -24,7 +24,7 @@
   "header": {
     "menu": "MENU",
     "searchPlaceholder": "Cerca artisti, album, brani... [/]",
-    "help": "AIUTO [F1]",
+    "help": "AIUTO",
     "crt": "CRT [C]",
     "queue": "CODA [Q]"
   },

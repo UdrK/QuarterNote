@@ -1,5 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { TuiButton } from '@udrk/retro-ui';
 import { useI18n } from '../i18n';
 
 export interface HeaderHandle {
@@ -126,15 +127,14 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(function Header(
           <span className="font-bold tabular-nums text-theme-highlight">{currentTime}</span>
         </div>
 
-        <button
-          type="button"
+        <TuiButton
+          variant="accent"
+          hotkey="F1"
           onClick={onOpenHelp}
-          className="bg-theme-active-bg text-theme-highlight border border-theme-border hover:bg-theme-highlight hover:text-black px-2 py-1 sm:py-0.5 text-[11px] font-bold transition-colors cursor-pointer"
           title="Keyboard guide (F1)"
         >
-          <span className="sm:hidden">[?]</span>
-          <span className="hidden sm:inline">{t('header.help')}</span>
-        </button>
+          {t('header.help')}
+        </TuiButton>
 
         <span className="text-theme-accent font-extrabold hidden lg:inline">─┐</span>
       </div>

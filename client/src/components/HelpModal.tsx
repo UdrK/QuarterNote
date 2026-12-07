@@ -17,7 +17,7 @@ const ASCII_BANNER = [
 ].join('\n');
 
 const SHORTCUTS: HelpShortcutItem[] = [
-  { key: 'F1 / ?', description: 'Show this help dialog' },
+  { key: 'F1', description: 'Show this help dialog' },
   { key: 'F2 / 1', description: 'Artists Directory' },
   { key: 'F3 / 2', description: 'Albums Catalog' },
   { key: 'F4 / 3', description: 'Favorites Archive' },

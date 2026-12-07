@@ -87,7 +87,6 @@ export function App() {
 
   useHotkeys([
     { key: 'F1', handler: () => setShowHelpModal((v) => !v) },
-    { key: '?', handler: () => setShowHelpModal((v) => !v) },
     { key: 'F2', handler: () => navigate('/artists') },
     { key: '1', handler: () => navigate('/artists') },
     { key: 'F3', handler: () => navigate('/albums') },

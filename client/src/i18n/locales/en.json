@@ -24,7 +24,7 @@
   "header": {
     "menu": "MENU",
     "searchPlaceholder": "Search artists, albums, tracks... [/]",
-    "help": "HELP [F1]",
+    "help": "HELP",
     "crt": "CRT [C]",
     "queue": "QUEUE [Q]"
   },
