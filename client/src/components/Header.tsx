@@ -1,6 +1,6 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { TuiButton } from '@udrk/retro-ui';
+import { TuiButton, TuiClock, TuiHeader, TuiInput } from '@udrk/retro-ui';
 import { useI18n } from '../i18n';
 
 export interface HeaderHandle {
@@ -23,17 +23,7 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(function Header(
   const { t } = useI18n();
 
   const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
-  const [currentTime, setCurrentTime] = useState(() =>
-    new Date().toLocaleTimeString('en-US', { hour12: false })
-  );
   const searchInputRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrentTime(new Date().toLocaleTimeString('en-US', { hour12: false }));
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     setSearchQuery(searchParams.get('q') || '');
@@ -63,81 +53,68 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(function Header(
   }
 
   return (
-    <header className="h-10 border-b border-theme-border/60 bg-theme-panel px-2 sm:px-3 flex items-center justify-between gap-2 shrink-0 select-none font-mono text-xs">
-      <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
-        <button
-          type="button"
-          onClick={onToggleMenu}
-          className="md:hidden bg-theme-card text-theme-accent hover:bg-theme-accent hover:text-theme-accent-contrast px-2 py-1 border border-theme-border text-[11px] font-bold transition-colors cursor-pointer"
-          aria-label={t('header.menu')}
-          title={t('header.menu')}
-        >
-          {mobileMenuOpen ? '[X]' : '[≡]'}
-        </button>
+    <TuiHeader
+      left={
+        <div className="tui-header-group">
+          <TuiButton
+            size="sm"
+            onClick={onToggleMenu}
+            className="md:hidden"
+            aria-label={t('header.menu')}
+            title={t('header.menu')}
+          >
+            {mobileMenuOpen ? '[X]' : '[≡]'}
+          </TuiButton>
 
-        <span className="hidden sm:inline text-theme-accent font-extrabold mr-1">┌─[ QN-TUI ]</span>
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          className="bg-theme-card text-theme-accent hover:bg-theme-accent hover:text-theme-accent-contrast px-1.5 py-1 sm:py-0.5 border border-theme-border-dim text-[11px] font-bold transition-colors cursor-pointer"
-          title="Back (Alt+Left)"
-        >
-          &lt;
-        </button>
-        <button
-          type="button"
-          onClick={() => navigate(1)}
-          className="hidden sm:inline-block bg-theme-card text-theme-accent hover:bg-theme-accent hover:text-theme-accent-contrast px-1.5 py-0.5 border border-theme-border-dim text-[11px] font-bold transition-colors cursor-pointer"
-          title="Forward (Alt+Right)"
-        >
-          &gt;
-        </button>
+          <span className="tui-header-brand hidden sm:inline-flex">┌─[ QN-TUI ]</span>
+          <TuiButton
+            size="sm"
+            onClick={() => navigate(-1)}
+            title="Back (Alt+Left)"
+          >
+            &lt;
+          </TuiButton>
+          <TuiButton
+            size="sm"
+            onClick={() => navigate(1)}
+            className="hidden sm:inline-flex"
+            title="Forward (Alt+Right)"
+          >
+            &gt;
+          </TuiButton>
 
-        <span className="hidden md:inline-block ml-2 text-[10px] text-theme-text-dim">
-          ──[ NODE: <span className="text-theme-success">ONLINE</span> ]──
-        </span>
-      </div>
-
-      <div className="relative flex-1 min-w-0 max-w-sm md:w-88 md:flex-initial">
-        <div className="flex items-center bg-theme-bg border border-theme-border/50 focus-within:border-theme-highlight px-2 py-1 sm:py-0.5 shadow-inner">
-          <span className="text-theme-success text-xs font-bold mr-1.5 shrink-0">&gt;</span>
-          <input
+          <span className="tui-header-meta hidden md:inline-flex">
+            ──[ NODE: <span className="text-theme-success">ONLINE</span> ]──
+          </span>
+        </div>
+      }
+      center={
+        <div className="w-full max-w-xl">
+          <TuiInput
             ref={searchInputRef}
             value={searchQuery}
             onChange={(e) => handleSearchChange(e.target.value)}
+            onClear={clearSearch}
             type="text"
             placeholder={t('header.searchPlaceholder')}
-            className="w-full min-w-0 bg-transparent text-xs text-theme-highlight placeholder-theme-text-dim/60 font-mono focus:outline-none"
+            wrapperClassName="w-full"
           />
-          {searchQuery && (
-            <button
-              type="button"
-              onClick={clearSearch}
-              className="text-theme-text-dim hover:text-theme-danger text-xs font-bold ml-1 shrink-0 cursor-pointer"
-            >
-              [X]
-            </button>
-          )}
         </div>
-      </div>
-
-      <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <div className="hidden sm:flex items-center text-[11px] text-theme-accent bg-theme-bg border border-theme-border/30 px-2 py-0.5">
-          <span className="text-theme-text-dim mr-1">TIME:</span>
-          <span className="font-bold tabular-nums text-theme-highlight">{currentTime}</span>
+      }
+      right={
+        <div className="tui-header-group">
+          <TuiClock />
+          <TuiButton
+            variant="accent"
+            hotkey="F1"
+            onClick={onOpenHelp}
+            title="Keyboard guide (F1)"
+          >
+            {t('header.help')}
+          </TuiButton>
+          <span className="tui-header-corner hidden lg:inline-flex">─┐</span>
         </div>
-
-        <TuiButton
-          variant="accent"
-          hotkey="F1"
-          onClick={onOpenHelp}
-          title="Keyboard guide (F1)"
-        >
-          {t('header.help')}
-        </TuiButton>
-
-        <span className="text-theme-accent font-extrabold hidden lg:inline">─┐</span>
-      </div>
-    </header>
+      }
+    />
   );
 });
