@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ListMusic } from 'lucide-react';
-import { TuiWindow } from '@udrk/retro-ui';
+import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Playlist } from '@quarter-note/shared';
 import { createPlaylist, deletePlaylist, fetchPlaylists } from '../api/client';
 import { formatTime } from '../stores/player';
@@ -102,7 +102,16 @@ export function PlaylistsView() {
           </div>
         )}
 
-        {!isLoading && playlists.length === 0 ? (
+        {isLoading ? (
+          <TuiLoader
+            banner="QN-TUI // PLAYLISTS ARCHIVE"
+            steps={[
+              { label: 'DB: READING SAVED PLAYLISTS', status: 'OK' },
+              { label: 'TRACKS: COMPUTING DURATIONS', status: 'OK' },
+            ]}
+            prompt={t('common.loading')}
+          />
+        ) : playlists.length === 0 ? (
           <div className="border border-dashed border-theme-border-dim p-10 text-center text-theme-text-dim">
             <ListMusic className="w-8 h-8 mx-auto mb-2 opacity-30 text-theme-accent" />
             <p className="text-xs">&gt;&gt; {t('playlists.noPlaylists')} &lt;&lt;</p>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { TuiWindow } from '@udrk/retro-ui';
+import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Album, Track } from '@quarter-note/shared';
 import { fetchAlbum } from '../api/client';
 import { formatTime, playerActions } from '../stores/player';
@@ -60,7 +60,7 @@ export function AlbumDetailView() {
           {album && <span className="text-theme-accent font-bold truncate">[{album.title}]</span>}
         </div>
 
-        {album && (
+        {album ? (
           <div className="border border-theme-border-dim bg-theme-panel p-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
             <div className="w-32 h-32 sm:w-36 sm:h-36 bg-theme-card border-2 border-theme-border overflow-hidden shrink-0">
               <img
@@ -125,6 +125,15 @@ export function AlbumDetailView() {
               </div>
             </div>
           </div>
+        ) : (
+          <TuiLoader
+            banner="QN-TUI // ALBUM DETAILS"
+            steps={[
+              { label: 'DB: LOADING ALBUM METADATA', status: 'OK' },
+              { label: 'TRACKS: READING TRACKLIST', status: 'OK' },
+            ]}
+            prompt="LOADING..."
+          />
         )}
 
         <div className="space-y-2">

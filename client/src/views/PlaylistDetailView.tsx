@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Camera, Loader2 } from 'lucide-react';
-import { TuiWindow } from '@udrk/retro-ui';
+import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Playlist, PlaylistTrack } from '@quarter-note/shared';
 import {
   deletePlaylist,
@@ -122,7 +122,7 @@ export function PlaylistDetailView() {
           onChange={handleFileSelected}
         />
 
-        {playlist && (
+        {playlist ? (
           <div className="border border-theme-border-dim bg-theme-panel p-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
             <div className="relative group shrink-0">
               <div className="w-28 h-28 sm:w-32 sm:h-32 bg-theme-card border-2 border-theme-border overflow-hidden">
@@ -223,6 +223,15 @@ export function PlaylistDetailView() {
               </div>
             </div>
           </div>
+        ) : (
+          <TuiLoader
+            banner="QN-TUI // PLAYLIST DETAILS"
+            steps={[
+              { label: 'DB: LOADING PLAYLIST METADATA', status: 'OK' },
+              { label: 'TRACKS: READING SEQUENCE', status: 'OK' },
+            ]}
+            prompt="LOADING..."
+          />
         )}
 
         {playlistTracks.length > 0 && (

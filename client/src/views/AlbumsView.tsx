@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Disc3 } from 'lucide-react';
-import { TuiInput, TuiSelect, TuiWindow } from '@udrk/retro-ui';
+import { TuiInput, TuiLoader, TuiSelect, TuiWindow } from '@udrk/retro-ui';
 import type { Album } from '@quarter-note/shared';
 import { fetchAlbum, fetchAlbums } from '../api/client';
 import { playerActions } from '../stores/player';
@@ -88,7 +88,16 @@ export function AlbumsView() {
           </div>
         </div>
 
-        {!isLoading && filteredAlbums.length === 0 ? (
+        {isLoading ? (
+          <TuiLoader
+            banner="QN-TUI // ALBUMS CATALOG"
+            steps={[
+              { label: 'DB: READING ALBUM METADATA', status: 'OK' },
+              { label: 'SORT: INDEXING CATALOG', status: 'OK' },
+            ]}
+            prompt={t('common.loading')}
+          />
+        ) : filteredAlbums.length === 0 ? (
           <div className="border border-dashed border-theme-border-dim p-10 text-center text-theme-text-dim">
             <Disc3 className="w-8 h-8 mx-auto mb-2 opacity-30 text-theme-accent" />
             <p className="text-xs">&gt;&gt; NO MATCHING ALBUMS &lt;&lt;</p>

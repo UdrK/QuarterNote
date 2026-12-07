@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Camera, Loader2 } from 'lucide-react';
-import { TuiWindow } from '@udrk/retro-ui';
+import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Album, Artist, Track } from '@quarter-note/shared';
 import { fetchArtist, uploadArtistImage } from '../api/client';
 import { playerActions } from '../stores/player';
@@ -91,7 +91,7 @@ export function ArtistDetailView() {
           onChange={handleFileSelected}
         />
 
-        {artist && (
+        {artist ? (
           <div className="border border-theme-border-dim bg-theme-panel p-3 flex flex-col sm:flex-row items-center sm:items-start gap-4">
             <div className="relative group shrink-0">
               <div className="w-24 h-24 sm:w-28 sm:h-28 bg-theme-card border-2 border-theme-border overflow-hidden">
@@ -173,6 +173,15 @@ export function ArtistDetailView() {
               </div>
             </div>
           </div>
+        ) : (
+          <TuiLoader
+            banner="QN-TUI // ARTIST DETAILS"
+            steps={[
+              { label: 'DB: LOADING ARTIST PROFILE', status: 'OK' },
+              { label: 'DISCOGRAPHY: READING ALBUMS', status: 'OK' },
+            ]}
+            prompt="LOADING..."
+          />
         )}
 
         {albums.length > 0 && (

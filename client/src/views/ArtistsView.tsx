@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Users } from 'lucide-react';
-import { TuiInput, TuiWindow } from '@udrk/retro-ui';
+import { TuiInput, TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Artist } from '@quarter-note/shared';
 import { fetchArtists } from '../api/client';
 import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
@@ -63,7 +63,16 @@ export function ArtistsView() {
           />
         </div>
 
-        {!isLoading && filteredArtists.length === 0 ? (
+        {isLoading ? (
+          <TuiLoader
+            banner="QN-TUI // ARTISTS DIRECTORY"
+            steps={[
+              { label: 'DB: QUERYING INDEXED ARTISTS', status: 'OK' },
+              { label: 'CACHE: PREPARING COVER ART', status: 'OK' },
+            ]}
+            prompt={t('common.loading')}
+          />
+        ) : filteredArtists.length === 0 ? (
           <div className="border border-dashed border-theme-border-dim p-10 text-center text-theme-text-dim">
             <Users className="w-8 h-8 mx-auto mb-2 opacity-30 text-theme-accent" />
             <p className="text-xs">&gt;&gt; NO MATCHING ARTISTS &lt;&lt;</p>

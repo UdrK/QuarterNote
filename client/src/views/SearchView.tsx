@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Search } from 'lucide-react';
-import { TuiWindow } from '@udrk/retro-ui';
+import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { SearchResponse } from '@quarter-note/shared';
 import { searchLibrary } from '../api/client';
 import { TrackRow } from '../components/TrackRow';
@@ -43,12 +43,21 @@ export function SearchView() {
           <span className="text-theme-highlight font-bold">&quot;{query}&quot;</span>
         </div>
 
-        {!isLoading && totalResults === 0 && query && (
+        {isLoading ? (
+          <TuiLoader
+            banner="QN-TUI // INSTANT SEARCH"
+            steps={[
+              { label: 'INDEX: SCANNING ARTISTS & ALBUMS', status: 'OK' },
+              { label: 'TRACKS: MATCHING QUERY', status: 'OK' },
+            ]}
+            prompt={t('common.loading')}
+          />
+        ) : totalResults === 0 && query ? (
           <div className="border border-dashed border-theme-border-dim p-10 text-center text-theme-text-dim">
             <Search className="w-8 h-8 mx-auto mb-2 opacity-30 text-theme-accent" />
             <p className="text-xs">&gt;&gt; {t('search.noResults', { query })} &lt;&lt;</p>
           </div>
-        )}
+        ) : null}
 
         {results.artists.length > 0 && (
           <div className="space-y-2">
