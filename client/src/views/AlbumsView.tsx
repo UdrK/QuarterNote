@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Disc3 } from 'lucide-react';
-import { TuiWindow } from '@udrk/retro-ui';
+import { TuiInput, TuiSelect, TuiWindow } from '@udrk/retro-ui';
 import type { Album } from '@quarter-note/shared';
 import { fetchAlbum, fetchAlbums } from '../api/client';
 import { playerActions } from '../stores/player';
@@ -64,37 +64,27 @@ export function AlbumsView() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center flex-1 min-w-0 bg-theme-bg border border-theme-border-dim px-2 py-1 sm:py-0.5 focus-within:border-theme-highlight">
-              <span className="text-theme-accent text-xs font-bold mr-1.5 shrink-0">
-                &gt; SEARCH:
-              </span>
-              <input
-                value={filterText}
-                onChange={(e) => setFilterText(e.target.value)}
-                type="text"
-                placeholder="Filter title/artist..."
-                className="bg-transparent text-xs text-theme-highlight placeholder-theme-text-dim focus:outline-none w-full min-w-0 sm:w-44 font-mono"
-              />
-              {filterText && (
-                <button
-                  type="button"
-                  onClick={() => setFilterText('')}
-                  className="text-theme-text-dim hover:text-theme-danger text-xs shrink-0 cursor-pointer"
-                >
-                  [X]
-                </button>
-              )}
-            </div>
+            <TuiInput
+              prompt="> FILTER:"
+              value={filterText}
+              onChange={(e) => setFilterText(e.target.value)}
+              onClear={() => setFilterText('')}
+              type="text"
+              placeholder="Title or artist..."
+              wrapperClassName="flex-1 min-w-0 sm:flex-initial"
+              className="sm:w-44"
+            />
 
-            <select
+            <TuiSelect
+              prompt="SORT:"
               value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as 'title' | 'artist' | 'year')}
-              className="bg-theme-bg border border-theme-border-dim text-xs text-theme-highlight px-2 py-1 sm:py-0.5 focus:outline-none focus:border-theme-accent cursor-pointer font-mono shrink-0"
-            >
-              <option value="title">[SORT: TITLE]</option>
-              <option value="artist">[SORT: ARTIST]</option>
-              <option value="year">[SORT: YEAR]</option>
-            </select>
+              onChange={(val) => setSortBy(val)}
+              options={[
+                { value: 'title', label: 'TITLE' },
+                { value: 'artist', label: 'ARTIST' },
+                { value: 'year', label: 'YEAR' },
+              ]}
+            />
           </div>
         </div>
 

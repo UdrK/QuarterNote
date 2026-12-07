@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState, type MouseEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Users } from 'lucide-react';
-import { TuiWindow } from '@udrk/retro-ui';
+import { TuiInput, TuiWindow } from '@udrk/retro-ui';
 import type { Artist } from '@quarter-note/shared';
 import { fetchArtists } from '../api/client';
 import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
@@ -52,27 +52,15 @@ export function ArtistsView() {
             &gt; Select an artist to browse their discography (Hotkey: [F2] or [1])
           </div>
 
-          <div className="flex items-center bg-theme-bg border border-theme-border-dim px-2 py-1 sm:py-0.5 focus-within:border-theme-highlight">
-            <span className="text-theme-accent text-xs font-bold mr-1.5 shrink-0">
-              &gt; FILTER:
-            </span>
-            <input
-              value={filterText}
-              onChange={(e) => setFilterText(e.target.value)}
-              type="text"
-              placeholder="Artist name..."
-              className="bg-transparent text-xs text-theme-highlight placeholder-theme-text-dim focus:outline-none w-full min-w-0 sm:w-48 font-mono"
-            />
-            {filterText && (
-              <button
-                type="button"
-                onClick={() => setFilterText('')}
-                className="text-theme-text-dim hover:text-theme-danger text-xs shrink-0 cursor-pointer"
-              >
-                [X]
-              </button>
-            )}
-          </div>
+          <TuiInput
+            prompt="> FILTER:"
+            value={filterText}
+            onChange={(e) => setFilterText(e.target.value)}
+            onClear={() => setFilterText('')}
+            type="text"
+            placeholder="Artist name..."
+            className="sm:w-48"
+          />
         </div>
 
         {!isLoading && filteredArtists.length === 0 ? (
