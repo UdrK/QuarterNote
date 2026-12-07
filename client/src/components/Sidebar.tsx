@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { RefreshCw } from 'lucide-react';
-import { TuiSidebar, type TuiNavItem } from '@udrk/retro-ui';
+import { TuiButton, TuiSidebar, type TuiNavItem } from '@udrk/retro-ui';
 import type { ScanStatus } from '@quarter-note/shared';
 import { fetchScanStatus, triggerScan } from '../api/client';
 import { useI18n } from '../i18n';
@@ -144,15 +143,14 @@ export function Sidebar({ mobileOpen, crtMode, onCloseMobile, onToggleCrt }: Sid
         )}
       </div>
 
-      <button
-        type="button"
+      <TuiButton
         onClick={handleScan}
         disabled={scanStatus.isScanning}
-        className="w-full bg-theme-card hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim py-1.5 md:py-1 text-[11px] font-bold transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+        size="sm"
+        className="w-full"
       >
-        <RefreshCw className={`w-3 h-3 ${scanStatus.isScanning ? 'animate-spin' : ''}`} />
-        <span>{scanStatus.isScanning ? t('nav.scanning') : t('nav.rescan')}</span>
-      </button>
+        {scanStatus.isScanning ? t('nav.scanning') : t('nav.rescan')}
+      </TuiButton>
 
       <button
         type="button"
