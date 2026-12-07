@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
-import { RefreshCw } from 'lucide-react';
-import { TuiWindow, useTheme } from '@udrk/retro-ui';
+import {
+  TuiButton,
+  TuiInput,
+  TuiPanel,
+  TuiThemeSelector,
+  TuiWindow,
+  useTheme,
+} from '@udrk/retro-ui';
 import type { AppSettings, DefaultViewType } from '@quarter-note/shared';
 import { fetchSettings, triggerScan, updateSettings } from '../api/client';
 import { useI18n } from '../i18n';
@@ -13,7 +19,7 @@ const VIEW_OPTIONS: { id: DefaultViewType; labelKey: string; desc: string; key: 
 ];
 
 export function SettingsView() {
-  const { theme, setTheme, availableThemes } = useTheme({
+  const { theme, setTheme } = useTheme({
     storageKey: 'quarter_note_theme',
     defaultTheme: 'cyan',
   });
@@ -112,61 +118,25 @@ export function SettingsView() {
           </div>
         )}
 
-        <div className="border border-theme-border-dim bg-theme-panel p-3 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-theme-accent border-b border-theme-border-subtle pb-1">
-            <span>┌──[ 1. {t('settings.theme')} ]</span>
-          </div>
+        <TuiPanel title={`┌──[ 1. ${t('settings.theme')} ]`}>
+          <TuiThemeSelector value={theme} onChange={setTheme} />
+        </TuiPanel>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-0.5">
-            {availableThemes.map((th) => (
-              <button
-                key={th.id}
-                type="button"
-                onClick={() => setTheme(th.id)}
-                className={`p-2 border text-left transition-colors cursor-pointer ${
-                  theme === th.id
-                    ? 'bg-theme-accent text-theme-accent-contrast border-theme-accent font-extrabold'
-                    : 'bg-theme-bg border-theme-border-dim text-theme-text hover:border-theme-accent hover:text-theme-accent'
-                }`}
-              >
-                <div className="flex items-center justify-between w-full mb-0.5">
-                  <span className="text-xs">[{th.tag}]</span>
-                  {theme === th.id && <span className="text-[9px]">● ON</span>}
-                </div>
-                <span className="text-[10px] block opacity-90">{th.name}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="border border-theme-border-dim bg-theme-panel p-3 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-theme-highlight border-b border-theme-border-subtle pb-1">
-            <span>┌──[ 2. {t('settings.language')} ]</span>
-          </div>
-
-          <div className="flex items-center gap-2 pt-0.5">
+        <TuiPanel title={`┌──[ 2. ${t('settings.language')} ]`}>
+          <div className="flex flex-wrap items-center gap-2 pt-0.5">
             {availableLocales.map((loc) => (
-              <button
+              <TuiButton
                 key={loc.id}
-                type="button"
+                variant={locale === loc.id ? 'accent' : 'default'}
                 onClick={() => setLocale(loc.id)}
-                className={`px-3 py-1.5 border text-xs font-bold transition-colors cursor-pointer ${
-                  locale === loc.id
-                    ? 'bg-theme-highlight text-black border-theme-highlight font-extrabold'
-                    : 'bg-theme-bg border-theme-border-dim text-theme-text hover:border-theme-highlight hover:text-theme-highlight'
-                }`}
               >
                 [{loc.name.toUpperCase()}]
-              </button>
+              </TuiButton>
             ))}
           </div>
-        </div>
+        </TuiPanel>
 
-        <div className="border border-theme-border-dim bg-theme-panel p-3 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-theme-accent border-b border-theme-border-subtle pb-1">
-            <span>┌──[ 3. {t('settings.defaultView')} ]</span>
-          </div>
-
+        <TuiPanel title={`┌──[ 3. ${t('settings.defaultView')} ]`}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-0.5">
             {VIEW_OPTIONS.map((opt) => (
               <button
@@ -195,57 +165,44 @@ export function SettingsView() {
               </button>
             ))}
           </div>
-        </div>
+        </TuiPanel>
 
-        <div className="border border-theme-border-dim bg-theme-panel p-3 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-theme-accent border-b border-theme-border-subtle pb-1">
-            <span>┌──[ 4. {t('settings.musicDir')} ]</span>
-          </div>
+        <TuiPanel title={`┌──[ 4. ${t('settings.musicDir')} ]`}>
+          <div className="space-y-2">
+            <p className="text-[10px] text-theme-text-dim">
+              Absolute path on disk (e.g. <code className="text-theme-highlight">C:\Music</code> or{' '}
+              <code className="text-theme-highlight">/music</code>).
+            </p>
 
-          <p className="text-[10px] text-theme-text-dim">
-            Absolute path on disk (e.g. <code className="text-theme-highlight">C:\Music</code> or{' '}
-            <code className="text-theme-highlight">/music</code>).
-          </p>
-
-          <div className="flex items-center bg-theme-bg border border-theme-border-dim px-2 py-1 focus-within:border-theme-highlight">
-            <span className="text-theme-accent text-xs font-bold mr-2">&gt; PATH:</span>
-            <input
+            <TuiInput
+              prompt="> PATH:"
               value={musicDirInput}
               onChange={(e) => setMusicDirInput(e.target.value)}
               type="text"
               placeholder="C:\Users\username\Music"
-              className="flex-1 bg-transparent text-xs text-theme-highlight font-mono focus:outline-none"
             />
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              type="button"
-              onClick={() => void handleSave(false)}
-              disabled={isSaving || !musicDirInput.trim()}
-              className="bg-theme-card hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim py-1 px-3 text-xs font-bold transition-colors cursor-pointer disabled:opacity-40"
-            >
-              <span>{isSaving ? t('common.loading') : t('settings.saveSettings')}</span>
-            </button>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <TuiButton
+                onClick={() => void handleSave(false)}
+                disabled={isSaving || !musicDirInput.trim()}
+              >
+                {isSaving ? t('common.loading') : t('settings.saveSettings')}
+              </TuiButton>
 
-            <button
-              type="button"
-              onClick={() => void handleSave(true)}
-              disabled={isSaving || !musicDirInput.trim()}
-              className="bg-theme-success hover:opacity-90 text-theme-accent-contrast font-extrabold py-1 px-3 text-xs border border-theme-success transition-colors cursor-pointer flex items-center gap-1.5 disabled:opacity-40"
-            >
-              <RefreshCw className={`w-3 h-3 ${isSaving ? 'animate-spin' : ''}`} />
-              <span>{t('settings.rescanNow')}</span>
-            </button>
+              <TuiButton
+                variant="accent"
+                onClick={() => void handleSave(true)}
+                disabled={isSaving || !musicDirInput.trim()}
+              >
+                {t('settings.rescanNow')}
+              </TuiButton>
+            </div>
           </div>
-        </div>
+        </TuiPanel>
 
         {settings && settings.musicDir && (
-          <div className="border border-theme-border-dim bg-theme-panel p-3 space-y-2">
-            <div className="flex items-center gap-2 text-xs font-bold text-theme-success border-b border-theme-border-subtle pb-1">
-              <span>┌──[ 5. {t('settings.stats')} ]</span>
-            </div>
-
+          <TuiPanel title={`┌──[ 5. ${t('settings.stats')} ]`}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div className="bg-theme-bg border border-theme-border-dim p-2">
                 <span className="text-[9px] text-theme-text-dim font-bold">
@@ -274,7 +231,7 @@ export function SettingsView() {
                 </p>
               </div>
             </div>
-          </div>
+          </TuiPanel>
         )}
       </div>
     </TuiWindow>

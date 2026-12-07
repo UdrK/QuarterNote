@@ -83,7 +83,7 @@
     "playPlaylist": "Play playlist"
   },
   "settings": {
-    "title": "SYSTEM CONFIGURATION",
+    "title": "SYSTEM CONFIG",
     "theme": "UI RETRO THEME",
     "language": "INTERFACE LANGUAGE",
     "musicDir": "MUSIC FOLDER PATH",
