@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
+  TuiAlertBanner,
   TuiButton,
   TuiInput,
   TuiPanel,
@@ -107,15 +108,9 @@ export function SettingsView() {
     <TuiWindow title={t('settings.title')} badge="NODE: LOCALHOST" hotkey="F6">
       <div className="space-y-4 max-w-4xl font-mono select-none">
         {message && (
-          <div
-            className={`p-1.5 text-xs border font-bold ${
-              message.type === 'success'
-                ? 'bg-theme-panel border-theme-success text-theme-success'
-                : 'bg-theme-panel border-theme-danger text-theme-danger'
-            }`}
-          >
-            <span>&gt;&gt; {message.text}</span>
-          </div>
+          <TuiAlertBanner variant={message.type === 'success' ? 'success' : 'warning'}>
+            {message.text}
+          </TuiAlertBanner>
         )}
 
         <TuiPanel title={`┌──[ 1. ${t('settings.theme')} ]`}>
