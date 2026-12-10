@@ -85,42 +85,46 @@ export function ArtistsView() {
                 <div
                   key={artist.id}
                   onClick={() => navigate(`/artists/${artist.id}`)}
-                  className="relative min-w-0 overflow-hidden flex flex-col items-center text-center p-2.5 border border-theme-border-dim bg-theme-panel hover:border-theme-accent hover:bg-theme-card transition-colors cursor-pointer group"
+                  className="min-w-0 overflow-hidden flex flex-col justify-between p-2.5 border border-theme-border-dim bg-theme-panel hover:border-theme-accent hover:bg-theme-card transition-colors cursor-pointer group"
                 >
-                  <button
-                    type="button"
-                    onClick={(e) => void handleToggleFavorite(e, artist.id)}
-                    className={`absolute top-1.5 right-1.5 px-1 py-0.5 text-[9px] font-bold border z-10 transition-colors cursor-pointer ${
-                      fav
-                        ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
-                        : 'bg-theme-panel/90 text-theme-text border-theme-border-dim hover:border-theme-danger hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
-                    }`}
-                    title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
-                  >
-                    <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
-                  </button>
-
-                  <div className="w-full max-w-24 aspect-square bg-theme-bg border border-theme-border-dim group-hover:border-theme-accent overflow-hidden mb-2 relative">
-                    <img
-                      src={artist.imageUrl || `/api/artists/${artist.id}/image`}
-                      alt={artist.name}
-                      className="w-full h-full object-cover"
-                      loading="lazy"
-                    />
-                    <div className="absolute bottom-0 right-0 bg-theme-bg text-[7px] text-theme-accent px-0.5 border-t border-l border-theme-border-dim">
-                      IMG
+                  <div className="flex flex-col items-center text-center w-full">
+                    <div className="w-full max-w-24 aspect-square bg-theme-bg border border-theme-border-dim group-hover:border-theme-accent overflow-hidden mb-2 relative">
+                      <img
+                        src={artist.imageUrl || `/api/artists/${artist.id}/image`}
+                        alt={artist.name}
+                        className="w-full h-full object-cover"
+                        loading="lazy"
+                      />
+                      <div className="absolute bottom-0 right-0 bg-theme-bg text-[7px] text-theme-accent px-0.5 border-t border-l border-theme-border-dim">
+                        IMG
+                      </div>
                     </div>
+
+                    <h3
+                      className="text-xs font-bold text-theme-text group-hover:text-theme-highlight truncate w-full transition-colors"
+                      title={artist.name}
+                    >
+                      {artist.name}
+                    </h3>
+                    <p className="text-[10px] text-theme-accent opacity-80 mt-0.5">
+                      {t('favorites.albumsCount', { count: artist.albumCount })}
+                    </p>
                   </div>
 
-                  <h3
-                    className="text-xs font-bold text-theme-text group-hover:text-theme-highlight truncate w-full transition-colors"
-                    title={artist.name}
-                  >
-                    {artist.name}
-                  </h3>
-                  <p className="text-[10px] text-theme-accent opacity-80 mt-0.5">
-                    {t('favorites.albumsCount', { count: artist.albumCount })}
-                  </p>
+                  <div className="pt-1.5 border-t border-theme-border-subtle mt-2 flex items-center justify-between text-xs">
+                    <button
+                      type="button"
+                      onClick={(e) => void handleToggleFavorite(e, artist.id)}
+                      className={`px-1.5 py-0.5 text-[10px] font-bold border transition-colors cursor-pointer ${
+                        fav
+                          ? 'bg-theme-panel text-theme-danger border-theme-danger'
+                          : 'border-theme-border-dim text-theme-text-dim hover:border-theme-danger hover:text-theme-danger'
+                      }`}
+                      title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
+                    >
+                      <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
+                    </button>
+                  </div>
                 </div>
               );
             })}

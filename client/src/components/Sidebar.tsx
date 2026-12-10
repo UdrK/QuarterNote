@@ -172,6 +172,7 @@ export function Sidebar({ mobileOpen, crtMode, onCloseMobile, onToggleCrt }: Sid
       footer={footerContent}
       mobileOpen={mobileOpen}
       onCloseMobile={onCloseMobile}
+      decorator={{ prefix: '', suffix: '' }}
       onSelect={(path) => navigate(path)}
     />
   );

@@ -114,7 +114,7 @@ export function SettingsView() {
         )}
 
         <TuiPanel title={`1. ${t('settings.theme')}`}>
-          <TuiThemeSelector value={theme} onChange={setTheme} />
+          <TuiThemeSelector value={theme} onChange={setTheme} decorator="none" />
         </TuiPanel>
 
         <TuiPanel title={`2. ${t('settings.language')}`}>
@@ -145,7 +145,7 @@ export function SettingsView() {
                 }`}
               >
                 <div className="flex items-center justify-between w-full mb-0.5">
-                  <span className="text-xs">[{t(opt.labelKey)}]</span>
+                  <span className="text-xs">{t(opt.labelKey)}</span>
                   <span
                     className={`text-[8px] font-bold px-1 ${
                       defaultViewInput === opt.id

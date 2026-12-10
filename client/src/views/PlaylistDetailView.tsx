@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { Camera, Loader2 } from 'lucide-react';
-import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
+import { TuiGuardedButton, TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Playlist, PlaylistTrack } from '@quarter-note/shared';
 import {
   deletePlaylist,
@@ -60,7 +60,6 @@ export function PlaylistDetailView() {
   }
 
   async function handleDelete() {
-    if (!confirm('Permanently delete this playlist?')) return;
     try {
       await deletePlaylist(playlistId);
       navigate('/playlists');
@@ -106,13 +105,13 @@ export function PlaylistDetailView() {
             onClick={() => navigate(-1)}
             className="bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim px-2 py-0.5 text-xs font-bold transition-colors cursor-pointer shrink-0"
           >
-            <span>[&lt; BACK]</span>
+            <span>&lt; BACK</span>
           </button>
           <span className="hidden sm:inline text-theme-text-dim">
             &gt; COLLECTIONS &gt; PLAYLISTS &gt;
           </span>
           {playlist && (
-            <span className="text-theme-accent font-bold truncate">[{playlist.name}]</span>
+            <span className="text-theme-accent font-bold truncate">{playlist.name}</span>
           )}
         </div>
 
@@ -193,7 +192,7 @@ export function PlaylistDetailView() {
                   disabled={rawTracks.length === 0}
                   className="bg-theme-success hover:opacity-90 text-theme-accent-contrast font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer disabled:opacity-40"
                 >
-                  <span>[ ▶ PLAY ]</span>
+                  <span>▶ PLAY</span>
                 </button>
                 <button
                   type="button"
@@ -201,7 +200,7 @@ export function PlaylistDetailView() {
                   disabled={rawTracks.length === 0}
                   className="bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim px-3 py-1 text-xs font-bold transition-colors cursor-pointer disabled:opacity-40"
                 >
-                  <span>[ ⇄ SHUFFLE ]</span>
+                  <span>⇄ SHUFFLE</span>
                 </button>
                 <button
                   type="button"
@@ -214,14 +213,15 @@ export function PlaylistDetailView() {
                 >
                   <span>{plFav ? t('favorites.inFavorites') : t('favorites.addFavorite')}</span>
                 </button>
-                <button
-                  type="button"
-                  onClick={() => void handleDelete()}
-                  className="bg-theme-panel hover:bg-theme-danger hover:text-theme-accent-contrast text-theme-danger px-3 py-1 text-xs font-bold border border-theme-danger transition-colors cursor-pointer"
-                  title="Delete playlist"
+                <TuiGuardedButton
+                  variant="split"
+                  tone="danger"
+                  safeLabel={t('playlists.guardSafe')}
+                  armButtonLabel={t('playlists.guardArmed')}
+                  onConfirm={() => void handleDelete()}
                 >
-                  <span>{t('common.delete')}</span>
-                </button>
+                  {t('common.deleteShort')}
+                </TuiGuardedButton>
               </div>
             </div>
           </div>

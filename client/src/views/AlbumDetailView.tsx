@@ -54,12 +54,12 @@ export function AlbumDetailView() {
             onClick={() => navigate(-1)}
             className="bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim px-2 py-0.5 text-xs font-bold transition-colors cursor-pointer shrink-0"
           >
-            <span>[&lt; BACK]</span>
+            <span>&lt; BACK</span>
           </button>
           <span className="hidden sm:inline text-theme-text-dim">
             &gt; CATALOG &gt; ALBUMS &gt;
           </span>
-          {album && <span className="text-theme-accent font-bold truncate">[{album.title}]</span>}
+          {album && <span className="text-theme-accent font-bold truncate">{album.title}</span>}
         </div>
 
         {album ? (
@@ -104,14 +104,14 @@ export function AlbumDetailView() {
                   onClick={playAll}
                   className="bg-theme-success hover:opacity-90 text-theme-accent-contrast font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer"
                 >
-                  <span>[ ▶ PLAY ALL ]</span>
+                  <span>▶ PLAY ALL</span>
                 </button>
                 <button
                   type="button"
                   onClick={playShuffled}
                   className="bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim px-3 py-1 text-xs font-bold transition-colors cursor-pointer"
                 >
-                  <span>[ ⇄ SHUFFLE ]</span>
+                  <span>⇄ SHUFFLE</span>
                 </button>
                 <button
                   type="button"

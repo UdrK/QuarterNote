@@ -3,6 +3,7 @@
     "save": "SALVA",
     "cancel": "ANNULLA",
     "delete": "ELIMINA",
+    "deleteShort": "DEL",
     "ok": "OK",
     "close": "CHIUDI",
     "loading": "CARICAMENTO...",
@@ -70,9 +71,10 @@
     "albumsCount": "[{count} ALBUM]",
     "tracksCount": "[{count} BRANI]",
     "dragToMove": "Trascina per spostare in un'altra categoria",
-    "moveTo": "Sposta in categoria",
-    "moveTitle": "SPOSTA IN CATEGORIA",
-    "moveBtn": "[⇄]",
+    "selectCategory": "SELEZIONA CATEGORIA",
+    "renameBtn": "RINOMINA",
+    "renameTitle": "Rinomina categoria",
+    "deleteTitle": "Elimina categoria",
     "addToTitle": "AGGIUNGI AI PREFERITI",
     "newCategoryPlaceholder": "Nome nuova categoria...",
     "createBtn": "+ CREA",
@@ -123,7 +125,9 @@
     "badge": "{count} PLAYLIST",
     "createPlaylist": "+ CREA PLAYLIST",
     "namePlaceholder": "Titolo playlist...",
-    "noPlaylists": "Nessuna playlist creata finora. Clicca su + CREA PLAYLIST per crearne una."
+    "noPlaylists": "Nessuna playlist creata finora. Clicca su + CREA PLAYLIST per crearne una.",
+    "guardSafe": "SICURO",
+    "guardArmed": "ARMATO"
   },
   "search": {
     "title": "RICERCA ISTANTANEA",

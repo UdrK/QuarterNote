@@ -3,6 +3,7 @@
     "save": "SAVE",
     "cancel": "CANCEL",
     "delete": "DELETE",
+    "deleteShort": "DEL",
     "ok": "OK",
     "close": "CLOSE",
     "loading": "LOADING...",
@@ -70,9 +71,10 @@
     "albumsCount": "[{count} ALBUMS]",
     "tracksCount": "[{count} TRACKS]",
     "dragToMove": "Drag to move to another category",
-    "moveTo": "Move to category",
-    "moveTitle": "MOVE TO CATEGORY",
-    "moveBtn": "[⇄]",
+    "selectCategory": "SELECT CATEGORY",
+    "renameBtn": "RENAME",
+    "renameTitle": "Rename category",
+    "deleteTitle": "Delete category",
     "addToTitle": "ADD TO FAVORITES",
     "newCategoryPlaceholder": "New category name...",
     "createBtn": "+ CREATE",
@@ -123,7 +125,9 @@
     "badge": "{count} PLAYLISTS",
     "createPlaylist": "+ CREATE PLAYLIST",
     "namePlaceholder": "Playlist title...",
-    "noPlaylists": "No playlists created yet. Click + CREATE PLAYLIST to create one."
+    "noPlaylists": "No playlists created yet. Click + CREATE PLAYLIST to create one.",
+    "guardSafe": "SAFE",
+    "guardArmed": "ARMED"
   },
   "search": {
     "title": "INSTANT SEARCH",

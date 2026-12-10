@@ -77,12 +77,12 @@ export function ArtistDetailView() {
             onClick={() => navigate(-1)}
             className="bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim px-2 py-0.5 text-xs font-bold transition-colors cursor-pointer shrink-0"
           >
-            <span>[&lt; BACK]</span>
+            <span>&lt; BACK</span>
           </button>
           <span className="hidden sm:inline text-theme-text-dim">
             &gt; DIRECTORY &gt; ARTISTS &gt;
           </span>
-          {artist && <span className="text-theme-accent font-bold truncate">[{artist.name}]</span>}
+          {artist && <span className="text-theme-accent font-bold truncate">{artist.name}</span>}
         </div>
 
         <input
@@ -158,7 +158,7 @@ export function ArtistDetailView() {
                   onClick={playAll}
                   className="bg-theme-success hover:opacity-90 text-theme-accent-contrast font-extrabold px-3 py-1 text-xs border border-theme-success transition-colors cursor-pointer"
                 >
-                  <span>[ ▶ PLAY ALL ]</span>
+                  <span>▶ PLAY ALL</span>
                 </button>
 
                 <button
@@ -200,35 +200,41 @@ export function ArtistDetailView() {
                   <div
                     key={alb.id}
                     onClick={() => navigate(`/albums/${alb.id}`)}
-                    className="group p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-active-bg transition-colors cursor-pointer relative"
+                    className="group p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-active-bg transition-colors cursor-pointer flex flex-col justify-between"
                   >
-                    <div className="relative aspect-square bg-theme-card border border-theme-border-dim group-hover:border-theme-accent overflow-hidden mb-1.5">
-                      <img
-                        src={alb.coverUrl}
-                        alt={alb.title}
-                        className="w-full h-full object-cover"
-                      />
+                    <div className="space-y-1.5">
+                      <div className="aspect-square bg-theme-card border border-theme-border-dim group-hover:border-theme-accent overflow-hidden">
+                        <img
+                          src={alb.coverUrl}
+                          alt={alb.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <p className="text-xs font-bold text-theme-text group-hover:text-theme-text-bright truncate transition-colors">
+                          {alb.title}
+                        </p>
+                        <p className="text-[10px] text-theme-text-dim">YEAR: {alb.year || 'N/A'}</p>
+                      </div>
+                    </div>
 
+                    <div className="pt-1.5 border-t border-theme-border-subtle mt-2 flex items-center justify-between text-xs">
                       <button
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation();
                           void toggleFavorite('album', alb.id);
                         }}
-                        className={`absolute top-1 right-1 px-1 py-0.5 text-[9px] font-bold border z-10 transition-colors cursor-pointer ${
+                        className={`px-1.5 py-0.5 text-[10px] font-bold border transition-colors cursor-pointer ${
                           albFav
-                            ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
-                            : 'bg-theme-bg/90 text-theme-text border-theme-border-dim hover:border-theme-danger hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
+                            ? 'bg-theme-panel text-theme-danger border-theme-danger'
+                            : 'border-theme-border-dim text-theme-text-dim hover:border-theme-danger hover:text-theme-danger'
                         }`}
                         title={albFav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
                       >
                         <span>{albFav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
                       </button>
                     </div>
-                    <p className="text-xs font-bold text-theme-text group-hover:text-theme-text-bright truncate transition-colors">
-                      {alb.title}
-                    </p>
-                    <p className="text-[10px] text-theme-text-dim">YEAR: {alb.year || 'N/A'}</p>
                   </div>
                 );
               })}

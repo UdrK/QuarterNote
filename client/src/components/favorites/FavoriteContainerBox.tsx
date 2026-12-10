@@ -1,4 +1,5 @@
 import { useState, type DragEvent } from 'react';
+import { TuiButton } from '@udrk/retro-ui';
 import type { FavoriteContainer, FavoriteItem, FavoriteItemType } from '@quarter-note/shared';
 import { useI18n } from '../../i18n';
 import { FavoriteTrackRow } from './FavoriteTrackRow';
@@ -9,7 +10,6 @@ export interface FavoriteContainerBoxProps {
   dragOverContainerId: string | null;
   draggedItemId?: string | null;
   editingDividerId: string | null;
-  canMove?: boolean;
   onDragOver: (event: DragEvent<HTMLElement>, containerId: string) => void;
   onDragEnter: (containerId: string) => void;
   onDragLeave: (event: DragEvent<HTMLElement>, containerId: string) => void;
@@ -25,7 +25,6 @@ export interface FavoriteContainerBoxProps {
   onPlayTrack: (item: FavoriteItem) => void;
   onPlayAlbum: (albumId: string) => void;
   onPlayPlaylist: (playlistId: string) => void;
-  onMoveRequest: (item: FavoriteItem, containerId: string) => void;
 }
 
 export function FavoriteContainerBox({
@@ -33,7 +32,6 @@ export function FavoriteContainerBox({
   dragOverContainerId,
   draggedItemId,
   editingDividerId,
-  canMove,
   onDragOver,
   onDragEnter,
   onDragLeave,
@@ -49,7 +47,6 @@ export function FavoriteContainerBox({
   onPlayTrack,
   onPlayAlbum,
   onPlayPlaylist,
-  onMoveRequest,
 }: FavoriteContainerBoxProps) {
   const { t } = useI18n();
   const [renameTitle, setRenameTitle] = useState(container.title);
@@ -107,20 +104,21 @@ export function FavoriteContainerBox({
                   else if (e.key === 'Escape') onCancelRename();
                 }}
               />
-              <button
+              <TuiButton
                 type="button"
+                size="sm"
+                variant="accent"
                 onClick={handleSaveRename}
-                className="text-theme-success text-xs font-bold px-1 cursor-pointer"
               >
-                [✓]
-              </button>
-              <button
+                {t('common.ok')}
+              </TuiButton>
+              <TuiButton
                 type="button"
+                size="sm"
                 onClick={onCancelRename}
-                className="text-theme-text-dim text-xs font-bold px-1 cursor-pointer"
               >
-                [X]
-              </button>
+                {t('common.cancel')}
+              </TuiButton>
             </>
           ) : (
             <>
@@ -129,26 +127,29 @@ export function FavoriteContainerBox({
                   isDragOver ? 'text-theme-highlight' : 'text-theme-accent'
                 }`}
               >
-                ╔═[ {container.title} ]═╗
+                {container.title}
               </span>
 
               <div className="flex items-center gap-1 ml-1">
-                <button
+                <TuiButton
                   type="button"
+                  size="sm"
                   onClick={handleStartRename}
-                  title="Rename category"
-                  className="text-[10px] text-theme-text-dim hover:text-theme-accent cursor-pointer"
+                  title={t('favorites.renameTitle')}
+                  className="!py-0.5 !px-1.5 !text-[10px]"
                 >
-                  [✎]
-                </button>
-                <button
+                  {t('favorites.renameBtn')}
+                </TuiButton>
+                <TuiButton
                   type="button"
+                  size="sm"
+                  variant="danger"
                   onClick={() => onDelete(container.id, container.title)}
-                  title="Delete category"
-                  className="text-[10px] text-theme-text-dim hover:text-theme-danger cursor-pointer"
+                  title={t('favorites.deleteTitle')}
+                  className="!py-0.5 !px-1.5 !text-[10px]"
                 >
-                  [✕]
-                </button>
+                  {t('common.delete')}
+                </TuiButton>
               </div>
             </>
           )}
@@ -186,33 +187,29 @@ export function FavoriteContainerBox({
                   index={idx}
                   containerId={container.id}
                   isDragged={draggedItemId === item.id}
-                  canMove={canMove}
                   onDragStart={onDragStart}
                   onDragEnd={onDragEnd}
                   onToggleFavorite={onToggleFavorite}
                   onPlay={onPlayTrack}
-                  onMoveRequest={onMoveRequest}
                 />
               ))}
             </div>
           )}
 
           {mediaItems.length > 0 && (
-            <div className="grid grid-cols-[repeat(auto-fill,minmax(120px,1fr))] gap-2">
+            <div className="grid grid-cols-[repeat(auto-fill,minmax(132px,1fr))] gap-2">
               {mediaItems.map((item) => (
                 <FavoriteMediaCard
                   key={item.id}
                   item={item}
                   containerId={container.id}
                   isDragged={draggedItemId === item.id}
-                  canMove={canMove}
                   onDragStart={onDragStart}
                   onDragEnd={onDragEnd}
                   onToggleFavorite={onToggleFavorite}
                   onNavigate={onNavigate}
                   onPlayAlbum={onPlayAlbum}
                   onPlayPlaylist={onPlayPlaylist}
-                  onMoveRequest={onMoveRequest}
                 />
               ))}
             </div>

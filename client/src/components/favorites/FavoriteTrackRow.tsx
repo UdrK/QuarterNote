@@ -8,12 +8,10 @@ export interface FavoriteTrackRowProps {
   index: number;
   containerId: string;
   isDragged: boolean;
-  canMove?: boolean;
   onDragStart: (event: DragEvent<HTMLDivElement>, item: FavoriteItem, containerId: string) => void;
   onDragEnd: () => void;
   onToggleFavorite: (itemType: FavoriteItemType, itemId: string) => void;
   onPlay: (item: FavoriteItem) => void;
-  onMoveRequest: (item: FavoriteItem, containerId: string) => void;
 }
 
 export function FavoriteTrackRow({
@@ -21,12 +19,10 @@ export function FavoriteTrackRow({
   index,
   containerId,
   isDragged,
-  canMove,
   onDragStart,
   onDragEnd,
   onToggleFavorite,
   onPlay,
-  onMoveRequest,
 }: FavoriteTrackRowProps) {
   const { t } = useI18n();
 
@@ -66,19 +62,6 @@ export function FavoriteTrackRow({
       </div>
 
       <div className="flex items-center gap-1.5 sm:gap-2 shrink-0 ml-2">
-        {canMove && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onMoveRequest(item, containerId);
-            }}
-            className="text-theme-accent hover:text-theme-highlight text-xs font-bold cursor-pointer px-0.5"
-            title={t('favorites.moveTo')}
-          >
-            {t('favorites.moveBtn')}
-          </button>
-        )}
         <button
           type="button"
           onClick={(e) => {

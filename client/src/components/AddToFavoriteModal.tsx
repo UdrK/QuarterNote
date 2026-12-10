@@ -71,7 +71,7 @@ export function AddToFavoriteModal() {
               ■ [ {t('favorites.addToTitle')} ]
             </h3>
             <p className="text-[10px] text-theme-header-fg opacity-80 truncate">
-              &gt; {t('favorites.moveTitle')}
+              &gt; {t('favorites.selectCategory')}
             </p>
           </div>
           <TuiButton

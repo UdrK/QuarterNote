@@ -24,10 +24,6 @@ export function FavoritesView() {
 
   const [showNewDividerDialog, setShowNewDividerDialog] = useState(false);
   const [editingDividerId, setEditingDividerId] = useState<string | null>(null);
-  const [movingItemState, setMovingItemState] = useState<{
-    item: FavoriteItem;
-    fromContainerId: string;
-  } | null>(null);
 
   const [draggedItem, setDraggedItem] = useState<FavoriteItem | null>(null);
   const [draggedFromContainerId, setDraggedFromContainerId] = useState<string | null>(null);
@@ -133,18 +129,6 @@ export function FavoritesView() {
     }
   }
 
-  async function confirmMoveToContainer(targetContainerId: string) {
-    if (!movingItemState) return;
-    const { item, fromContainerId } = movingItemState;
-    setMovingItemState(null);
-    if (fromContainerId === targetContainerId) return;
-    try {
-      await moveItem(item.id, targetContainerId);
-    } catch (err) {
-      console.error('Failed to move favorite item:', err);
-    }
-  }
-
   function handleNavigate(item: FavoriteItem) {
     if (item.itemType === 'artist') navigate(`/artists/${item.itemId}`);
     else if (item.itemType === 'album') navigate(`/albums/${item.itemId}`);
@@ -187,7 +171,6 @@ export function FavoritesView() {
               dragOverContainerId={dragOverContainerId}
               draggedItemId={draggedItem?.id}
               editingDividerId={editingDividerId}
-              canMove={favorites.containers.length > 1}
               onDragOver={handleDragOver}
               onDragEnter={handleDragEnter}
               onDragLeave={handleDragLeave}
@@ -203,54 +186,9 @@ export function FavoritesView() {
               onPlayTrack={(item) => item.track && playerActions.playTrack(item.track)}
               onPlayAlbum={(id) => void playAlbumItem(id)}
               onPlayPlaylist={(id) => void playPlaylistItem(id)}
-              onMoveRequest={(item, fromContainerId) =>
-                setMovingItemState({ item, fromContainerId })
-              }
             />
           ))}
         </div>
-
-        {movingItemState && (
-          <div
-            className="fixed inset-0 bg-black/80 z-50 flex items-center justify-center p-4 font-mono"
-            onClick={(e) => {
-              if (e.target === e.currentTarget) setMovingItemState(null);
-            }}
-          >
-            <div className="bg-theme-panel border-2 border-theme-border w-full max-w-sm shadow-2xl overflow-hidden">
-              <div className="px-3 py-2 border-b border-theme-border-dim bg-theme-header-bg flex items-center justify-between">
-                <h3 className="text-xs font-bold text-theme-header-fg">
-                  ■ [ {t('favorites.moveTitle')} ]
-                </h3>
-                <TuiButton
-                  type="button"
-                  variant="ghost"
-                  onClick={() => setMovingItemState(null)}
-                  className="py-0.5 px-1.5 text-xs"
-                >
-                  [X]
-                </TuiButton>
-              </div>
-              <div className="p-2 space-y-1 bg-theme-surface max-h-72 overflow-y-auto">
-                {favorites.containers
-                  .filter((c) => c.id !== movingItemState.fromContainerId)
-                  .map((target) => (
-                    <button
-                      key={target.id}
-                      type="button"
-                      onClick={() => void confirmMoveToContainer(target.id)}
-                      className="w-full flex items-center justify-between px-3 py-2 text-xs text-theme-text border border-theme-border-subtle hover:bg-theme-active-bg hover:border-theme-accent hover:text-theme-text-bright transition-colors cursor-pointer"
-                    >
-                      <span className="font-bold uppercase truncate">&gt; {target.title}</span>
-                      <span className="text-[10px] text-theme-text-dim shrink-0 ml-2">
-                        [{target.items.length}]
-                      </span>
-                    </button>
-                  ))}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </TuiWindow>
   );

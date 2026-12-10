@@ -121,7 +121,7 @@ export function Player() {
             onClick={() => setShowAsciiArt((v) => !v)}
             className="text-[9px] px-1 bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim transition-colors cursor-pointer"
           >
-            [{showAsciiArt ? 'COVER: PHOTO' : 'COVER: ASCII'}]
+            {showAsciiArt ? 'COVER: PHOTO' : 'COVER: ASCII'}
           </button>
           <span className="hidden sm:inline text-theme-text-dim">──┐</span>
         </div>
@@ -211,8 +211,8 @@ export function Player() {
               }`}
               title="Shuffle playback"
             >
-              <span className="sm:hidden">[⇄]</span>
-              <span className="hidden sm:inline">[⇄ {t('player.shuffle')}]</span>
+              <span className="sm:hidden">⇄</span>
+              <span className="hidden sm:inline">⇄ {t('player.shuffle')}</span>
             </button>
 
             <button
@@ -221,7 +221,7 @@ export function Player() {
               className="px-2.5 sm:px-2 py-1 md:py-0.5 text-[11px] font-bold bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim transition-colors cursor-pointer"
               title="Previous (P)"
             >
-              <span>[&lt;&lt;]</span>
+              <span>&lt;&lt;</span>
             </button>
 
             <button
@@ -234,7 +234,7 @@ export function Player() {
               }`}
               title={player.isPlaying ? 'Pause (Space)' : 'Play (Space)'}
             >
-              {player.isPlaying ? <span>[ ❚❚ PAUSE ]</span> : <span>[ ▶ PLAY ]</span>}
+              {player.isPlaying ? <span>❚❚ PAUSE</span> : <span>▶ PLAY</span>}
             </button>
 
             <button
@@ -243,7 +243,7 @@ export function Player() {
               className="px-2.5 sm:px-2 py-1 md:py-0.5 text-[11px] font-bold bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim transition-colors cursor-pointer"
               title="Next (N)"
             >
-              <span>[&gt;&gt;]</span>
+              <span>&gt;&gt;</span>
             </button>
 
             <button
@@ -257,9 +257,9 @@ export function Player() {
               title={`Repeat: ${player.repeatMode}`}
             >
               <span className="sm:hidden">
-                [↻{player.repeatMode === 'one' ? '1' : player.repeatMode === 'all' ? 'A' : ''}]
+                ↻{player.repeatMode === 'one' ? '1' : player.repeatMode === 'all' ? 'A' : ''}
               </span>
-              <span className="hidden sm:inline">[↻ {player.repeatMode.toUpperCase()}]</span>
+              <span className="hidden sm:inline">↻ {player.repeatMode.toUpperCase()}</span>
             </button>
           </div>
 
@@ -306,7 +306,7 @@ export function Player() {
               }`}
               title="Playback speed"
             >
-              <span>[{player.playbackRate}x]</span>
+              <span>{player.playbackRate}x</span>
             </button>
 
             {isSpeedMenuOpen && (
@@ -374,7 +374,7 @@ export function Player() {
             }`}
             title="Show / Hide queue (Q)"
           >
-            <span>[Q: {player.queue.length}]</span>
+            <span>Q: {player.queue.length}</span>
           </button>
         </div>
       </div>

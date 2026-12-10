@@ -90,7 +90,13 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
       </div>
 
       <div className="flex items-center gap-1.5 shrink-0 ml-1.5 sm:ml-2">
-        <div className="hidden md:flex opacity-0 group-hover:opacity-100 items-center gap-1 transition-opacity">
+        <div
+          className={`hidden md:flex items-center gap-1 transition-opacity ${
+            isCurrent
+              ? 'opacity-100'
+              : 'opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto group-focus-within:opacity-100 group-focus-within:pointer-events-auto'
+          }`}
+        >
           <button
             type="button"
             onClick={(e) => {
@@ -104,7 +110,7 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
             }`}
             title="Add to queue (+QUEUE)"
           >
-            [+C]
+            +C
           </button>
           <button
             type="button"
@@ -119,29 +125,28 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
             }`}
             title="Add to playlist (+LIST)"
           >
-            [+L]
+            +L
+          </button>
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              void toggleFavorite('track', track.id);
+            }}
+            className={`px-1 text-[10px] font-bold border transition-colors cursor-pointer ${
+              fav
+                ? isCurrent
+                  ? 'bg-theme-bg text-theme-danger border-theme-bg'
+                  : 'bg-theme-panel text-theme-danger border-theme-danger'
+                : isCurrent
+                ? 'bg-theme-bg text-theme-accent border-theme-bg hover:text-theme-danger'
+                : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-danger hover:text-theme-danger'
+            }`}
+            title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
+          >
+            <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
           </button>
         </div>
-
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            void toggleFavorite('track', track.id);
-          }}
-          className={`px-1 text-[10px] font-bold border transition-all cursor-pointer ${
-            fav
-              ? isCurrent
-                ? 'bg-theme-bg text-theme-danger border-theme-bg'
-                : 'bg-theme-panel text-theme-danger border-theme-danger'
-              : isCurrent
-              ? 'border-theme-bg/50 text-theme-accent-contrast opacity-75 hover:opacity-100'
-              : 'border-theme-border-dim text-theme-text-dim hover:border-theme-danger hover:text-theme-danger opacity-80 md:opacity-45 md:group-hover:opacity-100 group-hover:text-theme-text-bright'
-          }`}
-          title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
-        >
-          <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
-        </button>
 
         <span
           className={`w-10 sm:w-11 text-right font-mono text-[10px] tabular-nums ${
@@ -167,7 +172,7 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
           aria-label={t('track.moreActions')}
           title={t('track.moreActions')}
         >
-          [...]
+          ...
         </button>
       </div>
 
@@ -198,7 +203,7 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
                 }}
                 className="py-0.5 px-1.5 text-xs shrink-0"
               >
-                [X]
+                X
               </TuiButton>
             </div>
 
@@ -212,7 +217,7 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
                 }}
                 className="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs text-theme-text border border-theme-border-subtle bg-theme-panel hover:bg-theme-active-bg hover:border-theme-accent transition-colors cursor-pointer"
               >
-                <span className="text-theme-accent font-bold shrink-0">[+C]</span>
+                <span className="text-theme-accent font-bold shrink-0">+C</span>
                 <span className="font-bold">{t('track.addToQueue')}</span>
               </button>
 
@@ -225,8 +230,25 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
                 }}
                 className="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs text-theme-text border border-theme-border-subtle bg-theme-panel hover:bg-theme-active-bg hover:border-theme-accent transition-colors cursor-pointer"
               >
-                <span className="text-theme-accent font-bold shrink-0">[+L]</span>
+                <span className="text-theme-accent font-bold shrink-0">+L</span>
                 <span className="font-bold">{t('track.addToPlaylist')}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  void toggleFavorite('track', track.id);
+                  setShowMobileActions(false);
+                }}
+                className="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs text-theme-text border border-theme-border-subtle bg-theme-panel hover:bg-theme-active-bg hover:border-theme-danger transition-colors cursor-pointer"
+              >
+                <span className="text-theme-danger font-bold shrink-0">
+                  {fav ? t('favorites.shortActive') : t('favorites.shortAdd')}
+                </span>
+                <span className="font-bold">
+                  {fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
+                </span>
               </button>
             </div>
           </div>

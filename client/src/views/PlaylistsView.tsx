@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ListMusic } from 'lucide-react';
-import { TuiButton, TuiLoader, TuiWindow } from '@udrk/retro-ui';
+import { TuiButton, TuiGuardedButton, TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Playlist } from '@quarter-note/shared';
 import { createPlaylist, deletePlaylist, fetchPlaylists } from '../api/client';
 import { formatTime } from '../stores/player';
@@ -38,7 +38,6 @@ export function PlaylistsView() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Are you sure you want to delete this playlist?')) return;
     try {
       await deletePlaylist(id);
       setPlaylists((prev) => prev.filter((p) => p.id !== id));
@@ -167,18 +166,18 @@ export function PlaylistsView() {
                       <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
                     </button>
 
-                    <TuiButton
-                      type="button"
-                      size="sm"
-                      variant="danger"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        void handleDelete(pl.id);
-                      }}
-                      title="Delete playlist"
-                    >
-                      {t('common.delete')}
-                    </TuiButton>
+                    <div onClick={(e) => e.stopPropagation()}>
+                      <TuiGuardedButton
+                        variant="split"
+                        tone="danger"
+                        safeLabel={t('playlists.guardSafe')}
+                        armButtonLabel={t('playlists.guardArmed')}
+                        onConfirm={() => void handleDelete(pl.id)}
+                        className="[&>button]:!px-1.5 [&>button]:!py-0.5 [&>button]:!text-[10px]"
+                      >
+                        {t('common.deleteShort')}
+                      </TuiGuardedButton>
+                    </div>
                   </div>
                 </div>
               );

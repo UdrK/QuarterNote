@@ -110,26 +110,45 @@ export function AlbumsView() {
                 <div
                   key={album.id}
                   onClick={() => navigate(`/albums/${album.id}`)}
-                  className="group flex flex-col p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-card transition-colors cursor-pointer"
+                  className="group p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-card transition-colors cursor-pointer flex flex-col justify-between"
                 >
-                  <div className="relative aspect-square bg-theme-bg border border-theme-border-dim group-hover:border-theme-accent overflow-hidden mb-1.5">
-                    <img
-                      src={album.coverUrl}
-                      alt={album.title}
-                      loading="lazy"
-                      className="w-full h-full object-cover"
-                    />
+                  <div className="space-y-1.5">
+                    <div className="aspect-square bg-theme-bg border border-theme-border-dim group-hover:border-theme-accent overflow-hidden">
+                      <img
+                        src={album.coverUrl}
+                        alt={album.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
 
+                    <div>
+                      <h3
+                        className="text-xs font-bold text-theme-text truncate group-hover:text-theme-highlight transition-colors"
+                        title={album.title}
+                      >
+                        {album.title}
+                      </h3>
+                      <p
+                        className="text-[10px] text-theme-accent truncate mt-0.5 opacity-80"
+                        title={album.artistName}
+                      >
+                        &gt; {album.artistName}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="pt-1.5 border-t border-theme-border-subtle mt-2 flex items-center justify-between gap-1 text-xs">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         void toggleFavorite('album', album.id);
                       }}
-                      className={`absolute top-1 right-1 px-1 py-0.5 text-[9px] font-bold border z-10 transition-colors cursor-pointer ${
+                      className={`px-1.5 py-0.5 text-[10px] font-bold border transition-colors cursor-pointer ${
                         fav
-                          ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
-                          : 'bg-theme-bg/90 text-theme-text border-theme-border-dim hover:border-theme-danger hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
+                          ? 'bg-theme-panel text-theme-danger border-theme-danger'
+                          : 'border-theme-border-dim text-theme-text-dim hover:border-theme-danger hover:text-theme-danger'
                       }`}
                       title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
                     >
@@ -142,25 +161,12 @@ export function AlbumsView() {
                         e.stopPropagation();
                         void playAlbum(album);
                       }}
-                      className="absolute bottom-1 right-1 bg-theme-highlight text-black font-extrabold px-1.5 py-0.5 text-[9px] opacity-95 md:opacity-0 md:group-hover:opacity-100 transition-opacity cursor-pointer"
+                      className="bg-theme-highlight text-black font-extrabold px-1.5 py-0.5 text-[10px] border border-theme-highlight hover:opacity-90 transition-opacity cursor-pointer"
                       title={t('favorites.playAlbum')}
                     >
-                      <span>[▶ PLAY]</span>
+                      <span>▶ PLAY</span>
                     </button>
                   </div>
-
-                  <h3
-                    className="text-xs font-bold text-theme-text truncate group-hover:text-theme-highlight transition-colors"
-                    title={album.title}
-                  >
-                    {album.title}
-                  </h3>
-                  <p
-                    className="text-[10px] text-theme-accent truncate mt-0.5 opacity-80"
-                    title={album.artistName}
-                  >
-                    &gt; {album.artistName}
-                  </p>
                 </div>
               );
             })}
