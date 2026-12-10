@@ -1,4 +1,4 @@
-import { TuiAsciiArt, TuiHelpModal, type HelpShortcutItem } from '@udrk/retro-ui';
+import { TuiAsciiArt, TuiButton, TuiModal, type HelpShortcutItem } from '@udrk/retro-ui';
 import { useI18n } from '../i18n';
 
 export interface HelpModalProps {
@@ -33,14 +33,29 @@ export function HelpModal({ open, onClose }: HelpModalProps) {
   const { t } = useI18n();
 
   return (
-    <TuiHelpModal
+    <TuiModal
       open={open}
       title={t('help.title')}
-      closeLabel={t('help.close')}
-      shortcuts={SHORTCUTS}
+      hotkey="F1"
       className="max-w-2xl"
-      banner={<TuiAsciiArt fontSize="10px">{ASCII_BANNER}</TuiAsciiArt>}
       onClose={onClose}
-    />
+      footerRight={
+        <TuiButton size="sm" hotkey="ESC" onClick={onClose}>
+          {t('common.close')}
+        </TuiButton>
+      }
+    >
+      <div style={{ marginBottom: 12 }}>
+        <TuiAsciiArt fontSize="10px">{ASCII_BANNER}</TuiAsciiArt>
+      </div>
+      <div className="tui-help-grid">
+        {SHORTCUTS.map((item) => (
+          <div key={`${item.key}-${item.description}`} className="tui-help-row">
+            <span>{item.description}</span>
+            <span className="tui-fkey-badge">{item.key}</span>
+          </div>
+        ))}
+      </div>
+    </TuiModal>
   );
 }
