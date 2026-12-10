@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { TuiButton } from '@udrk/retro-ui';
+import { TuiBadge, TuiButton } from '@udrk/retro-ui';
 import {
   clearPendingAdd,
   createDivider,
@@ -123,9 +123,9 @@ export function AddToFavoriteModal() {
               >
                 <span className="font-bold uppercase truncate">&gt; {container.title}</span>
                 {addedTo === container.id ? (
-                  <span className="text-theme-success font-bold shrink-0 ml-2">
+                  <TuiBadge variant="success" className="shrink-0 ml-2">
                     {t('favorites.added')}
-                  </span>
+                  </TuiBadge>
                 ) : (
                   <span className="text-[10px] text-theme-text-dim group-hover:text-theme-text-bright group-hover:opacity-80 shrink-0 ml-2">
                     [{container.items.length}]

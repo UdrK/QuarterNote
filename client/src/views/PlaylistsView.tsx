@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ListMusic } from 'lucide-react';
-import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
+import { TuiButton, TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Playlist } from '@quarter-note/shared';
 import { createPlaylist, deletePlaylist, fetchPlaylists } from '../api/client';
 import { formatTime } from '../stores/player';
@@ -59,13 +59,15 @@ export function PlaylistsView() {
             &gt; Custom music collections (Hotkey: [F5] or [4])
           </div>
 
-          <button
+          <TuiButton
             type="button"
+            size="sm"
+            variant="accent"
             onClick={() => setShowCreate(true)}
-            className="bg-theme-accent hover:opacity-90 text-theme-accent-contrast font-extrabold px-3 py-1 text-xs border border-theme-accent transition-colors cursor-pointer self-start sm:self-auto"
+            className="self-start sm:self-auto"
           >
-            <span>{t('playlists.createPlaylist')}</span>
-          </button>
+            {t('playlists.createPlaylist')}
+          </TuiButton>
         </div>
 
         {showCreate && (
@@ -83,21 +85,22 @@ export function PlaylistsView() {
               }}
             />
             <div className="flex items-center gap-2 self-end sm:self-auto">
-              <button
+              <TuiButton
                 type="button"
+                size="sm"
+                variant="accent"
                 onClick={() => void handleCreate()}
                 disabled={!newName.trim()}
-                className="bg-theme-accent hover:opacity-90 text-theme-accent-contrast font-bold px-3 py-1 text-xs border border-theme-accent cursor-pointer"
               >
                 {t('common.save')}
-              </button>
-              <button
+              </TuiButton>
+              <TuiButton
                 type="button"
+                size="sm"
                 onClick={() => setShowCreate(false)}
-                className="bg-theme-card text-theme-text-dim hover:text-theme-text-bright px-2 py-1 text-xs border border-theme-border-dim cursor-pointer"
               >
                 {t('common.cancel')}
-              </button>
+              </TuiButton>
             </div>
           </div>
         )}
@@ -154,25 +157,28 @@ export function PlaylistsView() {
                         e.stopPropagation();
                         void toggleFavorite('playlist', pl.id);
                       }}
-                      className={`font-bold transition-colors cursor-pointer ${
-                        fav ? 'text-theme-danger' : 'text-theme-text-dim hover:text-theme-danger'
+                      className={`px-1.5 py-0.5 text-[10px] font-bold border transition-colors cursor-pointer ${
+                        fav
+                          ? 'bg-theme-panel text-theme-danger border-theme-danger'
+                          : 'border-theme-border-dim text-theme-text-dim hover:border-theme-danger hover:text-theme-danger'
                       }`}
-                      title={fav ? t('favorites.removeFromFavorites') : 'Add to favorites'}
+                      title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
                     >
-                      <span>{fav ? '[★]' : '[☆]'}</span>
+                      <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
                     </button>
 
-                    <button
+                    <TuiButton
                       type="button"
+                      size="sm"
+                      variant="danger"
                       onClick={(e) => {
                         e.stopPropagation();
                         void handleDelete(pl.id);
                       }}
-                      className="text-theme-text-dim hover:text-theme-danger text-[10px] font-bold cursor-pointer"
                       title="Delete playlist"
                     >
                       {t('common.delete')}
-                    </button>
+                    </TuiButton>
                   </div>
                 </div>
               );

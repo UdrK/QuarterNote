@@ -88,10 +88,10 @@ export function FavoriteMediaCard({
               e.stopPropagation();
               onToggleFavorite(item.itemType, item.itemId);
             }}
-            className="text-theme-danger text-xs font-bold cursor-pointer"
+            className="px-1 text-[9px] font-bold border border-theme-danger bg-theme-bg text-theme-danger cursor-pointer"
             title={t('favorites.removeFromFavorites')}
           >
-            [★]
+            {t('favorites.shortActive')}
           </button>
         </div>
       </div>

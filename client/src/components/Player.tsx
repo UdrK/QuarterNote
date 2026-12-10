@@ -178,16 +178,16 @@ export function Player() {
               <button
                 type="button"
                 onClick={() => void toggleFavorite('track', player.currentTrack!.id)}
-                className={`px-1.5 py-1 md:px-1 md:py-0 text-xs border border-theme-border-dim hover:border-theme-danger shrink-0 transition-colors cursor-pointer ${
+                className={`px-1.5 py-1 md:px-1.5 md:py-0.5 text-[10px] font-bold border hover:border-theme-danger shrink-0 transition-colors cursor-pointer ${
                   currentTrackFav
                     ? 'bg-theme-panel text-theme-danger border-theme-danger'
-                    : 'text-theme-text-dim'
+                    : 'border-theme-border-dim text-theme-text-dim hover:text-theme-danger'
                 }`}
                 title={
-                  currentTrackFav ? t('favorites.removeFromFavorites') : 'Add to favorites'
+                  currentTrackFav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')
                 }
               >
-                <span>{currentTrackFav ? '[★]' : '[☆]'}</span>
+                <span>{currentTrackFav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
               </button>
             </>
           ) : (

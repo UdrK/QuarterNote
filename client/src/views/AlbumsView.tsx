@@ -126,14 +126,14 @@ export function AlbumsView() {
                         e.stopPropagation();
                         void toggleFavorite('album', album.id);
                       }}
-                      className={`absolute top-1 right-1 text-xs font-bold z-10 transition-colors cursor-pointer bg-theme-bg md:bg-transparent px-0.5 md:px-0 ${
+                      className={`absolute top-1 right-1 px-1 py-0.5 text-[9px] font-bold border z-10 transition-colors cursor-pointer ${
                         fav
-                          ? 'text-theme-danger'
-                          : 'text-theme-text hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
+                          ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
+                          : 'bg-theme-bg/90 text-theme-text border-theme-border-dim hover:border-theme-danger hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
                       }`}
-                      title={fav ? t('favorites.removeFromFavorites') : 'Add to favorites'}
+                      title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
                     >
-                      <span>{fav ? '[★]' : '[☆]'}</span>
+                      <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
                     </button>
 
                     <button

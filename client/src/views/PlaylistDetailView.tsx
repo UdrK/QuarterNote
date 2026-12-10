@@ -11,12 +11,14 @@ import {
 } from '../api/client';
 import { formatTime, playerActions } from '../stores/player';
 import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
+import { useI18n } from '../i18n';
 import { TrackRow } from '../components/TrackRow';
 
 export function PlaylistDetailView() {
   const { id: playlistId = '' } = useParams();
   const navigate = useNavigate();
   useFavoritesState();
+  const { t } = useI18n();
 
   const [playlist, setPlaylist] = useState<Playlist | null>(null);
   const [playlistTracks, setPlaylistTracks] = useState<PlaylistTrack[]>([]);
@@ -210,7 +212,7 @@ export function PlaylistDetailView() {
                       : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-danger hover:text-theme-danger'
                   }`}
                 >
-                  <span>{plFav ? '[★ IN FAVORITES]' : '[☆ ADD FAVORITE]'}</span>
+                  <span>{plFav ? t('favorites.inFavorites') : t('favorites.addFavorite')}</span>
                 </button>
                 <button
                   type="button"
@@ -218,7 +220,7 @@ export function PlaylistDetailView() {
                   className="bg-theme-panel hover:bg-theme-danger hover:text-theme-accent-contrast text-theme-danger px-3 py-1 text-xs font-bold border border-theme-danger transition-colors cursor-pointer"
                   title="Delete playlist"
                 >
-                  <span>[DELETE]</span>
+                  <span>{t('common.delete')}</span>
                 </button>
               </div>
             </div>

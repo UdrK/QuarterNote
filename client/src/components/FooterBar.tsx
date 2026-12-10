@@ -1,4 +1,4 @@
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { TuiFooterBar, type FooterKeyItem } from '@udrk/retro-ui';
 import { playerActions, usePlayerState } from '../stores/player';
 import { useI18n } from '../i18n';
@@ -21,12 +21,42 @@ export function FooterBar({
   const { t } = useI18n();
   const player = usePlayerState();
 
-  const mobileTabs = [
-    { key: '1', label: t('footer.artists'), path: '/artists' },
-    { key: '2', label: t('footer.albums'), path: '/albums' },
-    { key: '3', label: t('footer.favorites'), path: '/favorites' },
-    { key: '4', label: t('footer.playlists'), path: '/playlists' },
-    { key: '5', label: t('footer.config'), path: '/settings' },
+  const mobileItems: FooterKeyItem[] = [
+    {
+      id: 'artists',
+      hotkey: '1',
+      label: t('footer.artists'),
+      active: location.pathname.startsWith('/artists'),
+      onClick: () => navigate('/artists'),
+    },
+    {
+      id: 'albums',
+      hotkey: '2',
+      label: t('footer.albums'),
+      active: location.pathname.startsWith('/albums'),
+      onClick: () => navigate('/albums'),
+    },
+    {
+      id: 'favorites',
+      hotkey: '3',
+      label: t('footer.favorites'),
+      active: location.pathname.startsWith('/favorites'),
+      onClick: () => navigate('/favorites'),
+    },
+    {
+      id: 'playlists',
+      hotkey: '4',
+      label: t('footer.playlists'),
+      active: location.pathname.startsWith('/playlists'),
+      onClick: () => navigate('/playlists'),
+    },
+    {
+      id: 'settings',
+      hotkey: '5',
+      label: t('footer.config'),
+      active: location.pathname.startsWith('/settings'),
+      onClick: () => navigate('/settings'),
+    },
   ];
 
   const desktopItems: FooterKeyItem[] = [
@@ -94,31 +124,5 @@ export function FooterBar({
     },
   ];
 
-  return (
-    <>
-      <nav className="flex md:hidden h-9 bg-theme-panel border-t border-theme-border-dim shrink-0 select-none font-mono text-[10px]">
-        {mobileTabs.map((tab) => {
-          const active = location.pathname.startsWith(tab.path);
-          return (
-            <Link
-              key={tab.path}
-              to={tab.path}
-              className={`flex-1 min-w-0 flex items-center justify-center gap-0.5 px-1 border-r border-theme-border-subtle last:border-r-0 font-bold transition-colors truncate ${
-                active
-                  ? 'bg-theme-accent text-theme-accent-contrast font-extrabold'
-                  : 'text-theme-text hover:bg-theme-active-bg'
-              }`}
-            >
-              <span className="opacity-70 text-[9px]">{tab.key}.</span>
-              <span className="truncate">{tab.label}</span>
-            </Link>
-          );
-        })}
-      </nav>
-
-      <div className="hidden md:block shrink-0">
-        <TuiFooterBar items={desktopItems} />
-      </div>
-    </>
-  );
+  return <TuiFooterBar items={desktopItems} mobileItems={mobileItems} />;
 }

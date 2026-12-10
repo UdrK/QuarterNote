@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { TuiButton } from '@udrk/retro-ui';
 import { useI18n } from '../../i18n';
 
 export interface FavoriteDividerModalProps {
@@ -39,21 +40,22 @@ export function FavoriteDividerModal({ open, onCreate, onClose }: FavoriteDivide
         }}
       />
       <div className="flex items-center gap-1.5 self-end sm:self-auto">
-        <button
+        <TuiButton
           type="button"
+          size="sm"
+          variant="accent"
           onClick={handleSave}
           disabled={!newDividerTitle.trim()}
-          className="bg-theme-accent hover:opacity-90 text-theme-accent-contrast font-bold px-2.5 py-1 text-xs border border-theme-accent cursor-pointer disabled:opacity-50"
         >
           {t('common.save')}
-        </button>
-        <button
+        </TuiButton>
+        <TuiButton
           type="button"
+          size="sm"
           onClick={handleCancel}
-          className="bg-theme-card text-theme-text-dim hover:text-theme-text-bright px-2 py-1 text-xs border border-theme-border-dim cursor-pointer"
         >
           {t('common.cancel')}
-        </button>
+        </TuiButton>
       </div>
     </div>
   );

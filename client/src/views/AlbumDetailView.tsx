@@ -5,12 +5,14 @@ import type { Album, Track } from '@quarter-note/shared';
 import { fetchAlbum } from '../api/client';
 import { formatTime, playerActions } from '../stores/player';
 import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
+import { useI18n } from '../i18n';
 import { TrackRow } from '../components/TrackRow';
 
 export function AlbumDetailView() {
   const { id: albumId = '' } = useParams();
   const navigate = useNavigate();
   useFavoritesState();
+  const { t } = useI18n();
 
   const [album, setAlbum] = useState<Album | null>(null);
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -120,7 +122,7 @@ export function AlbumDetailView() {
                       : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-accent hover:text-theme-accent'
                   }`}
                 >
-                  <span>{albumFav ? '[★ IN FAVORITES]' : '[☆ ADD FAVORITE]'}</span>
+                  <span>{albumFav ? t('favorites.inFavorites') : t('favorites.addFavorite')}</span>
                 </button>
               </div>
             </div>

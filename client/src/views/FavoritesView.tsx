@@ -162,13 +162,15 @@ export function FavoritesView() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-theme-border-dim pb-2">
           <div className="text-[11px] text-theme-text-dim">{t('favorites.subtitle')}</div>
 
-          <button
+          <TuiButton
             type="button"
+            size="sm"
+            variant="accent"
             onClick={() => setShowNewDividerDialog(true)}
-            className="bg-theme-accent hover:opacity-90 text-theme-accent-contrast font-extrabold px-3 py-1 text-xs border border-theme-accent transition-colors cursor-pointer self-start sm:self-auto"
+            className="self-start sm:self-auto"
           >
-            <span>{t('favorites.createCategory')}</span>
-          </button>
+            {t('favorites.createCategory')}
+          </TuiButton>
         </div>
 
         <FavoriteDividerModal

@@ -1,4 +1,5 @@
 import { Disc3 } from 'lucide-react';
+import { TuiButton, TuiScrollArea } from '@udrk/retro-ui';
 import { formatTime, playerActions, usePlayerState } from '../stores/player';
 import { useI18n } from '../i18n';
 
@@ -24,27 +25,27 @@ export function QueueDrawer() {
 
           <div className="flex items-center gap-1">
             {player.queue.length > 0 && (
-              <button
-                type="button"
+              <TuiButton
+                size="sm"
+                variant="danger"
                 onClick={() => playerActions.clearQueue()}
-                className="text-[10px] px-1 bg-theme-panel text-theme-danger hover:bg-theme-danger hover:text-theme-accent-contrast font-bold border border-theme-danger transition-colors cursor-pointer"
                 title={t('queue.clear')}
               >
-                [CLEAR]
-              </button>
+                {t('queue.clear')}
+              </TuiButton>
             )}
-            <button
-              type="button"
+            <TuiButton
+              size="sm"
               onClick={() => playerActions.toggleQueue(false)}
-              className="text-[10px] px-1 bg-theme-card text-theme-accent hover:bg-theme-accent hover:text-theme-accent-contrast font-bold border border-theme-border-dim transition-colors cursor-pointer"
               title="Close (ESC)"
+              aria-label="Close"
             >
-              [X]─┐
-            </button>
+              X
+            </TuiButton>
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-1.5 space-y-0.5">
+        <TuiScrollArea className="flex-1 p-1.5 space-y-0.5">
           {player.queue.length === 0 ? (
             <div className="h-full flex flex-col items-center justify-center text-center p-4 text-theme-text-dim text-xs">
               <Disc3 className="w-8 h-8 mb-2 opacity-30 text-theme-accent" />
@@ -127,7 +128,7 @@ export function QueueDrawer() {
               );
             })
           )}
-        </div>
+        </TuiScrollArea>
       </aside>
     </div>
   );

@@ -85,10 +85,10 @@ export function FavoriteTrackRow({
             e.stopPropagation();
             onToggleFavorite('track', item.itemId);
           }}
-          className="text-theme-danger text-xs font-bold cursor-pointer"
+          className="px-1 text-[10px] font-bold border border-theme-danger bg-theme-panel text-theme-danger cursor-pointer"
           title={t('favorites.removeFromFavorites')}
         >
-          [★]
+          {t('favorites.shortActive')}
         </button>
         {item.track && (
           <span className="w-11 text-right text-[10px] text-theme-text-dim tabular-nums">

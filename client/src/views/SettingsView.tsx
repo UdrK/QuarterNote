@@ -113,11 +113,11 @@ export function SettingsView() {
           </TuiAlertBanner>
         )}
 
-        <TuiPanel title={`┌──[ 1. ${t('settings.theme')} ]`}>
+        <TuiPanel title={`1. ${t('settings.theme')}`}>
           <TuiThemeSelector value={theme} onChange={setTheme} />
         </TuiPanel>
 
-        <TuiPanel title={`┌──[ 2. ${t('settings.language')} ]`}>
+        <TuiPanel title={`2. ${t('settings.language')}`}>
           <div className="flex flex-wrap items-center gap-2 pt-0.5">
             {availableLocales.map((loc) => (
               <TuiButton
@@ -125,13 +125,13 @@ export function SettingsView() {
                 variant={locale === loc.id ? 'accent' : 'default'}
                 onClick={() => setLocale(loc.id)}
               >
-                [{loc.name.toUpperCase()}]
+                {loc.name.toUpperCase()}
               </TuiButton>
             ))}
           </div>
         </TuiPanel>
 
-        <TuiPanel title={`┌──[ 3. ${t('settings.defaultView')} ]`}>
+        <TuiPanel title={`3. ${t('settings.defaultView')}`}>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-0.5">
             {VIEW_OPTIONS.map((opt) => (
               <button
@@ -162,7 +162,7 @@ export function SettingsView() {
           </div>
         </TuiPanel>
 
-        <TuiPanel title={`┌──[ 4. ${t('settings.musicDir')} ]`}>
+        <TuiPanel title={`4. ${t('settings.musicDir')}`}>
           <div className="space-y-2">
             <p className="text-[10px] text-theme-text-dim">
               Absolute path on disk (e.g. <code className="text-theme-highlight">C:\Music</code> or{' '}
@@ -197,7 +197,7 @@ export function SettingsView() {
         </TuiPanel>
 
         {settings && settings.musicDir && (
-          <TuiPanel title={`┌──[ 5. ${t('settings.stats')} ]`}>
+          <TuiPanel title={`5. ${t('settings.stats')}`}>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
               <div className="bg-theme-bg border border-theme-border-dim p-2">
                 <span className="text-[9px] text-theme-text-dim font-bold">

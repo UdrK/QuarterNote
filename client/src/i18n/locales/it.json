@@ -1,10 +1,10 @@
 {
   "common": {
-    "save": "[SALVA]",
-    "cancel": "[ANNULLA]",
-    "delete": "[ELIMINA]",
-    "ok": "[ OK ]",
-    "close": "[CHIUDI]",
+    "save": "SALVA",
+    "cancel": "ANNULLA",
+    "delete": "ELIMINA",
+    "ok": "OK",
+    "close": "CHIUDI",
     "loading": "CARICAMENTO...",
     "error": "ERRORE"
   },
@@ -58,7 +58,7 @@
     "title": "ARCHIVIO PREFERITI",
     "categoriesBadge": "{count} CATEGORIE",
     "subtitle": "> Organizza artisti, album, brani e playlist con Drag & Drop (Tasto: [F4] o [3])",
-    "createCategory": "[+ CREA CATEGORIA]",
+    "createCategory": "+ CREA CATEGORIA",
     "categoryName": "> NOME CATEGORIA:",
     "categoryPlaceholder": "Es. Rock Classico, Chillout...",
     "dropHere": ">> RILASCIA QUI PER SPOSTARE <<",
@@ -75,9 +75,13 @@
     "moveBtn": "[⇄]",
     "addToTitle": "AGGIUNGI AI PREFERITI",
     "newCategoryPlaceholder": "Nome nuova categoria...",
-    "createBtn": "[+ CREA]",
-    "added": "[✓ AGGIUNTO]",
+    "createBtn": "+ CREA",
+    "added": "AGGIUNTO",
     "noCategories": "Nessuna categoria creata.",
+    "addFavorite": "+ PREFERITI",
+    "inFavorites": "NEI PREFERITI",
+    "shortAdd": "+PREF",
+    "shortActive": "PREF",
     "removeFromFavorites": "Rimuovi dai preferiti",
     "playAlbum": "Riproduci album",
     "playPlaylist": "Riproduci playlist"
@@ -92,8 +96,8 @@
     "totalTracks": "Totale Brani",
     "totalAlbums": "Totale Album",
     "totalArtists": "Totale Artisti",
-    "saveSettings": "[SALVA CONFIGURAZIONE]",
-    "rescanNow": "[AVVIA SCANSIONE ORA]",
+    "saveSettings": "SALVA CONFIGURAZIONE",
+    "rescanNow": "AVVIA SCANSIONE ORA",
     "themeCyan": "Cyber Cyan (BBS)",
     "themeGreen": "Fosfori Verdi (VT220)",
     "themeAmber": "Fosfori Ambra (Hercules)",
@@ -105,21 +109,21 @@
     "noArtists": "Nessun artista indicizzato nella libreria. Clicca su [RISCANSIONA LIBRERIA] nella barra laterale.",
     "albums": "ALBUM",
     "tracks": "BRANI",
-    "uploadImage": "[CARICA FOTO]"
+    "uploadImage": "CARICA FOTO"
   },
   "albums": {
     "title": "CATALOGO ALBUM",
     "badge": "{count} ALBUM",
     "noAlbums": "Nessun album indicizzato nella libreria. Clicca su [RISCANSIONA LIBRERIA] nella barra laterale.",
-    "playAlbum": "[RIPRODUCI ALBUM]",
+    "playAlbum": "RIPRODUCI ALBUM",
     "tracks": "BRANI"
   },
   "playlists": {
     "title": "ARCHIVIO PLAYLIST",
     "badge": "{count} PLAYLIST",
-    "createPlaylist": "[+ CREA PLAYLIST]",
+    "createPlaylist": "+ CREA PLAYLIST",
     "namePlaceholder": "Titolo playlist...",
-    "noPlaylists": "Nessuna playlist creata finora. Clicca su [+ CREA PLAYLIST] per crearne una."
+    "noPlaylists": "Nessuna playlist creata finora. Clicca su + CREA PLAYLIST per crearne una."
   },
   "search": {
     "title": "RICERCA ISTANTANEA",
@@ -133,12 +137,12 @@
     "title": "CODA DI RIPRODUZIONE",
     "badge": "{count} BRANI",
     "empty": "La coda è attualmente vuota.",
-    "clear": "[SVUOTA CODA]"
+    "clear": "SVUOTA CODA"
   },
   "help": {
     "title": "GUIDA SCORCIATOIE DA TASTIERA",
     "badge": "AIUTO [F1 / ?]",
-    "close": "[CHIUDI - ESC]",
+    "close": "[ESC] CHIUDI",
     "globalKeys": "CONTROLLI GLOBALI",
     "navigation": "NAVIGAZIONE",
     "player": "MOTORE AUDIO"
@@ -146,7 +150,6 @@
   "track": {
     "moreActions": "Azioni brano",
     "actionsTitle": "AZIONI BRANO",
-    "playNext": "Riproduci successivo",
     "addToQueue": "Aggiungi alla coda",
     "addToPlaylist": "Aggiungi alla playlist"
   }

@@ -95,21 +95,6 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              playerActions.playNext(track);
-            }}
-            className={`px-1 text-[10px] font-bold border transition-colors cursor-pointer ${
-              isCurrent
-                ? 'bg-theme-bg text-theme-accent border-theme-bg hover:bg-theme-accent hover:text-theme-accent-contrast'
-                : 'bg-theme-panel text-theme-accent border-theme-border-dim hover:bg-theme-accent hover:text-theme-accent-contrast'
-            }`}
-            title="Play next (↳)"
-          >
-            [↳]
-          </button>
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
               playerActions.addToQueue(track);
             }}
             className={`px-1 text-[10px] font-bold border transition-colors cursor-pointer ${
@@ -144,18 +129,18 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
             e.stopPropagation();
             void toggleFavorite('track', track.id);
           }}
-          className={`px-0.5 text-[11px] font-bold transition-all cursor-pointer ${
+          className={`px-1 text-[10px] font-bold border transition-all cursor-pointer ${
             fav
               ? isCurrent
-                ? 'text-theme-accent-contrast'
-                : 'text-theme-danger'
+                ? 'bg-theme-bg text-theme-danger border-theme-bg'
+                : 'bg-theme-panel text-theme-danger border-theme-danger'
               : isCurrent
-              ? 'text-theme-accent-contrast opacity-60'
-              : 'text-theme-text-dim hover:text-theme-danger opacity-75 md:opacity-40 md:group-hover:opacity-100 group-hover:text-theme-text-bright'
+              ? 'border-theme-bg/50 text-theme-accent-contrast opacity-75 hover:opacity-100'
+              : 'border-theme-border-dim text-theme-text-dim hover:border-theme-danger hover:text-theme-danger opacity-80 md:opacity-45 md:group-hover:opacity-100 group-hover:text-theme-text-bright'
           }`}
-          title={fav ? 'Remove from favorites' : 'Add to favorites'}
+          title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
         >
-          <span>{fav ? '[★]' : '[☆]'}</span>
+          <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
         </button>
 
         <span
@@ -218,19 +203,6 @@ export function TrackRow({ track, index, playlistContext, showAlbum }: TrackRowP
             </div>
 
             <div className="p-2 space-y-1.5 bg-theme-surface">
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  playerActions.playNext(track);
-                  setShowMobileActions(false);
-                }}
-                className="w-full flex items-center gap-2.5 px-3 py-2.5 text-xs text-theme-text border border-theme-border-subtle bg-theme-panel hover:bg-theme-active-bg hover:border-theme-accent transition-colors cursor-pointer"
-              >
-                <span className="text-theme-accent font-bold shrink-0">[↳]</span>
-                <span className="font-bold">{t('track.playNext')}</span>
-              </button>
-
               <button
                 type="button"
                 onClick={(e) => {

@@ -6,12 +6,14 @@ import type { Album, Artist, Track } from '@quarter-note/shared';
 import { fetchArtist, uploadArtistImage } from '../api/client';
 import { playerActions } from '../stores/player';
 import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
+import { useI18n } from '../i18n';
 import { TrackRow } from '../components/TrackRow';
 
 export function ArtistDetailView() {
   const { id: artistId = '' } = useParams();
   const navigate = useNavigate();
   useFavoritesState();
+  const { t } = useI18n();
 
   const [artist, setArtist] = useState<Artist | null>(null);
   const [albums, setAlbums] = useState<Album[]>([]);
@@ -168,7 +170,7 @@ export function ArtistDetailView() {
                       : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-accent hover:text-theme-accent'
                   }`}
                 >
-                  <span>{artistFav ? '[★ IN FAVORITES]' : '[☆ ADD FAVORITE]'}</span>
+                  <span>{artistFav ? t('favorites.inFavorites') : t('favorites.addFavorite')}</span>
                 </button>
               </div>
             </div>
@@ -213,14 +215,14 @@ export function ArtistDetailView() {
                           e.stopPropagation();
                           void toggleFavorite('album', alb.id);
                         }}
-                        className={`absolute top-1 right-1 text-xs font-bold z-10 transition-colors cursor-pointer bg-theme-bg md:bg-transparent px-0.5 md:px-0 ${
+                        className={`absolute top-1 right-1 px-1 py-0.5 text-[9px] font-bold border z-10 transition-colors cursor-pointer ${
                           albFav
-                            ? 'text-theme-danger'
-                            : 'text-theme-text hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
+                            ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
+                            : 'bg-theme-bg/90 text-theme-text border-theme-border-dim hover:border-theme-danger hover:text-theme-danger opacity-95 md:opacity-0 md:group-hover:opacity-100'
                         }`}
-                        title={albFav ? 'Remove from favorites' : 'Add to favorites'}
+                        title={albFav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
                       >
-                        <span>{albFav ? '[★]' : '[☆]'}</span>
+                        <span>{albFav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
                       </button>
                     </div>
                     <p className="text-xs font-bold text-theme-text group-hover:text-theme-text-bright truncate transition-colors">

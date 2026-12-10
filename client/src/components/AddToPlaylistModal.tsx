@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { TuiButton } from '@udrk/retro-ui';
+import { TuiBadge, TuiButton } from '@udrk/retro-ui';
 import type { Playlist, Track } from '@quarter-note/shared';
 import { addTracksToPlaylist, createPlaylist, fetchPlaylists } from '../api/client';
 
@@ -87,7 +87,7 @@ export function AddToPlaylistModal({ track, onClose }: AddToPlaylistModalProps) 
               disabled={!newName.trim() || isCreating}
               className="py-1.5 px-3 text-xs"
             >
-              [+ CREATE]
+              + CREATE
             </TuiButton>
           </form>
         </div>
@@ -107,7 +107,7 @@ export function AddToPlaylistModal({ track, onClose }: AddToPlaylistModalProps) 
               >
                 <span className="truncate">&gt; {pl.name}</span>
                 {addedTo === pl.id ? (
-                  <span className="text-theme-success font-bold">[✓ ADDED]</span>
+                  <TuiBadge variant="success">ADDED</TuiBadge>
                 ) : (
                   <span className="text-[10px] text-theme-text-dim group-hover:text-theme-text-bright group-hover:opacity-80">
                     [{pl.trackCount} tracks]
