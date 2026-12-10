@@ -10,14 +10,12 @@ import {
   uploadPlaylistImage,
 } from '../api/client';
 import { formatTime, playerActions } from '../stores/player';
-import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
 import { useI18n } from '../i18n';
 import { TrackRow } from '../components/TrackRow';
 
 export function PlaylistDetailView() {
   const { id: playlistId = '' } = useParams();
   const navigate = useNavigate();
-  useFavoritesState();
   const { t } = useI18n();
 
   const [playlist, setPlaylist] = useState<Playlist | null>(null);
@@ -88,8 +86,6 @@ export function PlaylistDetailView() {
     };
     reader.readAsDataURL(file);
   }
-
-  const plFav = playlist ? isFavorite('playlist', playlist.id) : false;
 
   return (
     <TuiWindow
@@ -201,17 +197,6 @@ export function PlaylistDetailView() {
                   className="bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim px-3 py-1 text-xs font-bold transition-colors cursor-pointer disabled:opacity-40"
                 >
                   <span>⇄ SHUFFLE</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void toggleFavorite('playlist', playlist.id)}
-                  className={`px-3 py-1 text-xs font-bold border transition-colors cursor-pointer ${
-                    plFav
-                      ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
-                      : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-danger hover:text-theme-danger'
-                  }`}
-                >
-                  <span>{plFav ? t('favorites.inFavorites') : t('favorites.addFavorite')}</span>
                 </button>
                 <TuiGuardedButton
                   variant="split"

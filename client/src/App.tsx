@@ -7,21 +7,18 @@ import { Player } from './components/Player';
 import { QueueDrawer } from './components/QueueDrawer';
 import { FooterBar } from './components/FooterBar';
 import { HelpModal } from './components/HelpModal';
-import { AddToFavoriteModal } from './components/AddToFavoriteModal';
-import { clearPendingAdd, initFavorites, useFavoritesState } from './stores/favorites';
 import { playerActions, usePlayerState } from './stores/player';
 import { ArtistsView } from './views/ArtistsView';
 import { ArtistDetailView } from './views/ArtistDetailView';
-import { AlbumsView } from './views/AlbumsView';
 import { AlbumDetailView } from './views/AlbumDetailView';
-import { FavoritesView } from './views/FavoritesView';
 import { PlaylistsView } from './views/PlaylistsView';
 import { PlaylistDetailView } from './views/PlaylistDetailView';
 import { SearchView } from './views/SearchView';
 import { SettingsView } from './views/SettingsView';
 
 function DefaultRedirect() {
-  const defaultView = localStorage.getItem('qn_default_view') || 'artists';
+  const stored = localStorage.getItem('qn_default_view');
+  const defaultView = stored === 'playlists' ? 'playlists' : 'artists';
   return <Navigate to={`/${defaultView}`} replace />;
 }
 
@@ -37,12 +34,7 @@ export function App() {
   const [showHelpModal, setShowHelpModal] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  const favorites = useFavoritesState();
   const player = usePlayerState();
-
-  useEffect(() => {
-    void initFavorites();
-  }, []);
 
   const toggleCrt = useCallback(() => {
     setCrtMode((prev) => {
@@ -60,10 +52,6 @@ export function App() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return;
-      if (favorites.pendingAdd) {
-        clearPendingAdd();
-        return;
-      }
       if (showHelpModal) {
         setShowHelpModal(false);
         return;
@@ -83,20 +71,16 @@ export function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [favorites.pendingAdd, showHelpModal, isMobileMenuOpen, player.isQueueOpen]);
+  }, [showHelpModal, isMobileMenuOpen, player.isQueueOpen]);
 
   useHotkeys([
     { key: 'F1', handler: () => setShowHelpModal((v) => !v) },
     { key: 'F2', handler: () => navigate('/artists') },
     { key: '1', handler: () => navigate('/artists') },
-    { key: 'F3', handler: () => navigate('/albums') },
-    { key: '2', handler: () => navigate('/albums') },
-    { key: 'F4', handler: () => navigate('/favorites') },
-    { key: '3', handler: () => navigate('/favorites') },
-    { key: 'F5', handler: () => navigate('/playlists') },
-    { key: '4', handler: () => navigate('/playlists') },
-    { key: 'F6', handler: () => navigate('/settings') },
-    { key: '5', handler: () => navigate('/settings') },
+    { key: 'F3', handler: () => navigate('/playlists') },
+    { key: '2', handler: () => navigate('/playlists') },
+    { key: 'F4', handler: () => navigate('/settings') },
+    { key: '3', handler: () => navigate('/settings') },
     { key: ' ', handler: () => playerActions.togglePlay() },
     { key: '/', handler: () => focusSearch() },
     { key: 'q', handler: () => playerActions.toggleQueue() },
@@ -130,9 +114,9 @@ export function App() {
               <Route path="/" element={<DefaultRedirect />} />
               <Route path="/artists" element={<ArtistsView />} />
               <Route path="/artists/:id" element={<ArtistDetailView />} />
-              <Route path="/albums" element={<AlbumsView />} />
+              <Route path="/albums" element={<Navigate to="/artists" replace />} />
               <Route path="/albums/:id" element={<AlbumDetailView />} />
-              <Route path="/favorites" element={<FavoritesView />} />
+              <Route path="/favorites" element={<Navigate to="/artists" replace />} />
               <Route path="/playlists" element={<PlaylistsView />} />
               <Route path="/playlists/:id" element={<PlaylistDetailView />} />
               <Route path="/search" element={<SearchView />} />
@@ -155,8 +139,6 @@ export function App() {
       />
 
       <HelpModal open={showHelpModal} onClose={() => setShowHelpModal(false)} />
-
-      <AddToFavoriteModal />
     </div>
   );
 }

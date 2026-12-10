@@ -19,10 +19,8 @@ const ASCII_BANNER = [
 const SHORTCUTS: HelpShortcutItem[] = [
   { key: 'F1', description: 'Show this help dialog' },
   { key: 'F2 / 1', description: 'Artists Directory' },
-  { key: 'F3 / 2', description: 'Albums Catalog' },
-  { key: 'F4 / 3', description: 'Favorites Archive' },
-  { key: 'F5 / 4', description: 'Playlists List' },
-  { key: 'F6 / 5', description: 'System Configuration' },
+  { key: 'F3 / 2', description: 'Playlists List' },
+  { key: 'F4 / 3', description: 'System Configuration' },
   { key: 'Space', description: 'Play / Pause audio' },
   { key: 'N / P', description: 'Next / previous track' },
   { key: '/', description: 'Search library' },

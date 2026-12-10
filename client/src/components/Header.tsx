@@ -41,14 +41,14 @@ export const Header = forwardRef<HeaderHandle, HeaderProps>(function Header(
     if (val.trim()) {
       navigate(`/search?q=${encodeURIComponent(val.trim())}`);
     } else if (location.pathname === '/search') {
-      navigate('/albums');
+      navigate('/artists');
     }
   }
 
   function clearSearch() {
     setSearchQuery('');
     if (location.pathname === '/search') {
-      navigate('/albums');
+      navigate('/artists');
     }
   }
 

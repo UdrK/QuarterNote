@@ -13,7 +13,6 @@ import { coverRoutes } from './routes/cover.js';
 import { playlistRoutes } from './routes/playlists.js';
 import { scanRoutes } from './routes/scan.js';
 import { settingsRoutes } from './routes/settings.js';
-import { favoriteRoutes } from './routes/favorites.js';
 
 // Configuration
 const PORT = parseInt(process.env.PORT || '8080', 10);
@@ -86,7 +85,6 @@ async function main() {
   await fastify.register(streamRoutes, { prefix: '/api' });
   await fastify.register(coverRoutes(DATA_DIR), { prefix: '/api' });
   await fastify.register(playlistRoutes(DATA_DIR), { prefix: '/api' });
-  await fastify.register(favoriteRoutes, { prefix: '/api' });
   await fastify.register(scanRoutes(scanner), { prefix: '/api' });
   await fastify.register(settingsRoutes(scanner, DATA_DIR), { prefix: '/api' });
 

@@ -86,7 +86,7 @@ export function SearchView() {
                       {artist.name}
                     </p>
                     <p className="text-[9px] text-theme-text-dim">
-                      {t('favorites.albumsCount', { count: artist.albumCount })}
+                      {t('artists.albumsCount', { count: artist.albumCount })}
                     </p>
                   </div>
                 </div>

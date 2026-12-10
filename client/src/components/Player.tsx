@@ -8,7 +8,6 @@ import {
   playerActions,
   usePlayerState,
 } from '../stores/player';
-import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
 import { useI18n } from '../i18n';
 
 const SPEED_PRESETS: PlaybackRate[] = [0.5, 0.75, 0.85, 1.0, 1.15, 1.25, 1.5, 2.0];
@@ -36,7 +35,6 @@ export function Player() {
   const navigate = useNavigate();
   const { t } = useI18n();
   const player = usePlayerState();
-  useFavoritesState();
 
   const [isSpeedMenuOpen, setIsSpeedMenuOpen] = useState(false);
   const [showAsciiArt, setShowAsciiArt] = useState(false);
@@ -83,9 +81,6 @@ export function Player() {
   const barLength = 26;
   const filled = Math.min(barLength, Math.max(0, Math.round((current / total) * barLength)));
   const asciiBar = '█'.repeat(filled) + '░'.repeat(barLength - filled);
-  const currentTrackFav = player.currentTrack
-    ? isFavorite('track', player.currentTrack.id)
-    : false;
 
   return (
     <footer className="bg-theme-bg border-t-2 border-theme-border px-2 sm:px-3 py-1.5 shrink-0 select-none z-30 font-mono text-xs">
@@ -174,21 +169,6 @@ export function Player() {
                   &gt; {player.currentTrack.artistName}
                 </p>
               </div>
-
-              <button
-                type="button"
-                onClick={() => void toggleFavorite('track', player.currentTrack!.id)}
-                className={`px-1.5 py-1 md:px-1.5 md:py-0.5 text-[10px] font-bold border hover:border-theme-danger shrink-0 transition-colors cursor-pointer ${
-                  currentTrackFav
-                    ? 'bg-theme-panel text-theme-danger border-theme-danger'
-                    : 'border-theme-border-dim text-theme-text-dim hover:text-theme-danger'
-                }`}
-                title={
-                  currentTrackFav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')
-                }
-              >
-                <span>{currentTrackFav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
-              </button>
             </>
           ) : (
             <div className="min-w-0">

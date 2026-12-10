@@ -6,4 +6,3 @@ export * from './repositories/search.js';
 export * from './repositories/playlists.js';
 export * from './repositories/scanner.js';
 export * from './repositories/settings.js';
-export * from './repositories/favorites.js';

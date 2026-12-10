@@ -9,7 +9,9 @@ export const settingsRoutes = (scanner: ScannerService, dataDir: string): Fastif
   return async (fastify) => {
     fastify.get<{ Reply: AppSettings }>('/settings', async () => {
       const stats = getLibraryStats();
-      const defaultView = (getSetting('default_view') as DefaultViewType) || 'artists';
+      const storedView = getSetting('default_view');
+      const defaultView: DefaultViewType =
+        storedView === 'playlists' ? 'playlists' : 'artists';
       return {
         musicDir: scanner.getMusicDir(),
         dataDir,
@@ -22,7 +24,7 @@ export const settingsRoutes = (scanner: ScannerService, dataDir: string): Fastif
       const { musicDir, defaultView } = request.body || {};
 
       if (defaultView) {
-        const validViews: DefaultViewType[] = ['artists', 'albums', 'favorites', 'playlists'];
+        const validViews: DefaultViewType[] = ['artists', 'playlists'];
         if (!validViews.includes(defaultView)) {
           return reply.code(400).send({ error: `Schermata predefinita non valida: ${defaultView}` });
         }
@@ -57,7 +59,9 @@ export const settingsRoutes = (scanner: ScannerService, dataDir: string): Fastif
       }
 
       const stats = getLibraryStats();
-      const currentDefaultView = (getSetting('default_view') as DefaultViewType) || 'artists';
+      const storedView = getSetting('default_view');
+      const currentDefaultView: DefaultViewType =
+        storedView === 'playlists' ? 'playlists' : 'artists';
 
       return {
         musicDir: scanner.getMusicDir(),

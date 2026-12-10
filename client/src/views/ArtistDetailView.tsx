@@ -5,15 +5,11 @@ import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Album, Artist, Track } from '@quarter-note/shared';
 import { fetchArtist, uploadArtistImage } from '../api/client';
 import { playerActions } from '../stores/player';
-import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
-import { useI18n } from '../i18n';
 import { TrackRow } from '../components/TrackRow';
 
 export function ArtistDetailView() {
   const { id: artistId = '' } = useParams();
   const navigate = useNavigate();
-  useFavoritesState();
-  const { t } = useI18n();
 
   const [artist, setArtist] = useState<Artist | null>(null);
   const [albums, setAlbums] = useState<Album[]>([]);
@@ -62,8 +58,6 @@ export function ArtistDetailView() {
     };
     reader.readAsDataURL(file);
   }
-
-  const artistFav = artist ? isFavorite('artist', artist.id) : false;
 
   return (
     <TuiWindow
@@ -160,18 +154,6 @@ export function ArtistDetailView() {
                 >
                   <span>▶ PLAY ALL</span>
                 </button>
-
-                <button
-                  type="button"
-                  onClick={() => void toggleFavorite('artist', artist.id)}
-                  className={`px-3 py-1 text-xs font-bold border transition-colors cursor-pointer ${
-                    artistFav
-                      ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
-                      : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-accent hover:text-theme-accent'
-                  }`}
-                >
-                  <span>{artistFav ? t('favorites.inFavorites') : t('favorites.addFavorite')}</span>
-                </button>
               </div>
             </div>
           </div>
@@ -194,50 +176,29 @@ export function ArtistDetailView() {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5">
-              {albums.map((alb) => {
-                const albFav = isFavorite('album', alb.id);
-                return (
-                  <div
-                    key={alb.id}
-                    onClick={() => navigate(`/albums/${alb.id}`)}
-                    className="group p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-active-bg transition-colors cursor-pointer flex flex-col justify-between"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="aspect-square bg-theme-card border border-theme-border-dim group-hover:border-theme-accent overflow-hidden">
-                        <img
-                          src={alb.coverUrl}
-                          alt={alb.title}
-                          className="w-full h-full object-cover"
-                        />
-                      </div>
-                      <div>
-                        <p className="text-xs font-bold text-theme-text group-hover:text-theme-text-bright truncate transition-colors">
-                          {alb.title}
-                        </p>
-                        <p className="text-[10px] text-theme-text-dim">YEAR: {alb.year || 'N/A'}</p>
-                      </div>
+              {albums.map((alb) => (
+                <div
+                  key={alb.id}
+                  onClick={() => navigate(`/albums/${alb.id}`)}
+                  className="group p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-active-bg transition-colors cursor-pointer flex flex-col justify-between"
+                >
+                  <div className="space-y-1.5">
+                    <div className="aspect-square bg-theme-card border border-theme-border-dim group-hover:border-theme-accent overflow-hidden">
+                      <img
+                        src={alb.coverUrl}
+                        alt={alb.title}
+                        className="w-full h-full object-cover"
+                      />
                     </div>
-
-                    <div className="pt-1.5 border-t border-theme-border-subtle mt-2 flex items-center justify-between text-xs">
-                      <button
-                        type="button"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          void toggleFavorite('album', alb.id);
-                        }}
-                        className={`px-1.5 py-0.5 text-[10px] font-bold border transition-colors cursor-pointer ${
-                          albFav
-                            ? 'bg-theme-panel text-theme-danger border-theme-danger'
-                            : 'border-theme-border-dim text-theme-text-dim hover:border-theme-danger hover:text-theme-danger'
-                        }`}
-                        title={albFav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
-                      >
-                        <span>{albFav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
-                      </button>
+                    <div>
+                      <p className="text-xs font-bold text-theme-text group-hover:text-theme-text-bright truncate transition-colors">
+                        {alb.title}
+                      </p>
+                      <p className="text-[10px] text-theme-text-dim">YEAR: {alb.year || 'N/A'}</p>
                     </div>
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           </div>
         )}

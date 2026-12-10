@@ -4,15 +4,11 @@ import { TuiLoader, TuiWindow } from '@udrk/retro-ui';
 import type { Album, Track } from '@quarter-note/shared';
 import { fetchAlbum } from '../api/client';
 import { formatTime, playerActions } from '../stores/player';
-import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
-import { useI18n } from '../i18n';
 import { TrackRow } from '../components/TrackRow';
 
 export function AlbumDetailView() {
   const { id: albumId = '' } = useParams();
   const navigate = useNavigate();
-  useFavoritesState();
-  const { t } = useI18n();
 
   const [album, setAlbum] = useState<Album | null>(null);
   const [tracks, setTracks] = useState<Track[]>([]);
@@ -39,8 +35,6 @@ export function AlbumDetailView() {
       playerActions.playTrack(shuffled[0], shuffled);
     }
   }
-
-  const albumFav = album ? isFavorite('album', album.id) : false;
 
   return (
     <TuiWindow
@@ -112,17 +106,6 @@ export function AlbumDetailView() {
                   className="bg-theme-panel hover:bg-theme-accent hover:text-theme-accent-contrast text-theme-accent border border-theme-border-dim px-3 py-1 text-xs font-bold transition-colors cursor-pointer"
                 >
                   <span>⇄ SHUFFLE</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => void toggleFavorite('album', album.id)}
-                  className={`px-3 py-1 text-xs font-bold border transition-colors cursor-pointer ${
-                    albumFav
-                      ? 'bg-theme-danger text-theme-accent-contrast border-theme-danger'
-                      : 'bg-theme-panel text-theme-text-dim border-theme-border-dim hover:border-theme-accent hover:text-theme-accent'
-                  }`}
-                >
-                  <span>{albumFav ? t('favorites.inFavorites') : t('favorites.addFavorite')}</span>
                 </button>
               </div>
             </div>

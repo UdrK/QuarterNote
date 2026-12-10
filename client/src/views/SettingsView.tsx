@@ -14,9 +14,7 @@ import { useI18n } from '../i18n';
 
 const VIEW_OPTIONS: { id: DefaultViewType; labelKey: string; desc: string; key: string }[] = [
   { id: 'artists', labelKey: 'nav.artists', desc: 'Browse artists with photos', key: 'F2' },
-  { id: 'albums', labelKey: 'nav.albums', desc: 'Catalog of album covers', key: 'F3' },
-  { id: 'favorites', labelKey: 'nav.favorites', desc: 'Categories and favorite items', key: 'F4' },
-  { id: 'playlists', labelKey: 'nav.playlists', desc: 'Personal playlists', key: 'F5' },
+  { id: 'playlists', labelKey: 'nav.playlists', desc: 'Personal playlists', key: 'F3' },
 ];
 
 export function SettingsView() {
@@ -40,10 +38,8 @@ export function SettingsView() {
         if (data && typeof data === 'object' && 'musicDir' in data) {
           setSettings(data);
           setMusicDirInput(data.musicDir || '');
-          const view =
-            data.defaultView ||
-            (localStorage.getItem('qn_default_view') as DefaultViewType) ||
-            'artists';
+          const rawView = data.defaultView || localStorage.getItem('qn_default_view');
+          const view: DefaultViewType = rawView === 'playlists' ? 'playlists' : 'artists';
           setDefaultViewInput(view);
           localStorage.setItem('qn_default_view', view);
         }
@@ -105,7 +101,7 @@ export function SettingsView() {
   }
 
   return (
-    <TuiWindow title={t('settings.title')} badge="NODE: LOCALHOST" hotkey="F6">
+    <TuiWindow title={t('settings.title')} badge="NODE: LOCALHOST" hotkey="F4">
       <div className="space-y-4 max-w-4xl font-mono select-none">
         {message && (
           <TuiAlertBanner variant={message.type === 'success' ? 'success' : 'warning'}>
@@ -132,7 +128,7 @@ export function SettingsView() {
         </TuiPanel>
 
         <TuiPanel title={`3. ${t('settings.defaultView')}`}>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-0.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
             {VIEW_OPTIONS.map((opt) => (
               <button
                 key={opt.id}

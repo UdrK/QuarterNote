@@ -6,9 +6,6 @@ import {
   getPlaylists, 
   getPlaylistById, 
   deletePlaylist,
-  createFavoriteContainer,
-  getFavoriteContainers,
-  deleteFavoriteContainer,
   getSetting,
   setSetting,
 } from '../repository.js';
@@ -74,25 +71,6 @@ describe('Database Repositories with in-memory SQLite', () => {
         FOREIGN KEY (track_id) REFERENCES tracks(id) ON DELETE CASCADE
       );
 
-      CREATE TABLE IF NOT EXISTS favorite_containers (
-        id TEXT PRIMARY KEY,
-        title TEXT NOT NULL,
-        position INTEGER NOT NULL,
-        is_default INTEGER NOT NULL DEFAULT 0,
-        created_at INTEGER NOT NULL
-      );
-
-      CREATE TABLE IF NOT EXISTS favorites (
-        id TEXT PRIMARY KEY,
-        container_id TEXT NOT NULL,
-        item_type TEXT NOT NULL,
-        item_id TEXT NOT NULL,
-        position INTEGER NOT NULL,
-        created_at INTEGER NOT NULL,
-        FOREIGN KEY (container_id) REFERENCES favorite_containers(id) ON DELETE CASCADE,
-        UNIQUE(container_id, item_type, item_id)
-      );
-
       CREATE TABLE IF NOT EXISTS settings (
         key TEXT PRIMARY KEY,
         value TEXT NOT NULL
@@ -131,25 +109,6 @@ describe('Database Repositories with in-memory SQLite', () => {
       const deleted = deletePlaylist(pl.id);
       assert.equal(deleted, true);
       assert.equal(getPlaylists().length, 0);
-    });
-  });
-
-  describe('Favorite Containers', () => {
-    it('creates and retrieves custom favorite containers', () => {
-      const c1 = createFavoriteContainer('Heavy Rotation');
-      const c2 = createFavoriteContainer('Chill Mix');
-
-      assert.equal(c1.title, 'Heavy Rotation');
-      assert.equal(c2.title, 'Chill Mix');
-
-      const containers = getFavoriteContainers();
-      assert.equal(containers.length, 2);
-      assert.equal(containers[0].title, 'Heavy Rotation');
-      assert.equal(containers[1].title, 'Chill Mix');
-
-      const deleted = deleteFavoriteContainer(c1.id);
-      assert.equal(deleted, true);
-      assert.equal(getFavoriteContainers().length, 1);
     });
   });
 });

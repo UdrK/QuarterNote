@@ -5,13 +5,11 @@ import { TuiButton, TuiGuardedButton, TuiLoader, TuiWindow } from '@udrk/retro-u
 import type { Playlist } from '@quarter-note/shared';
 import { createPlaylist, deletePlaylist, fetchPlaylists } from '../api/client';
 import { formatTime } from '../stores/player';
-import { isFavorite, toggleFavorite, useFavoritesState } from '../stores/favorites';
 import { useI18n } from '../i18n';
 
 export function PlaylistsView() {
   const navigate = useNavigate();
   const { t } = useI18n();
-  useFavoritesState();
 
   const [playlists, setPlaylists] = useState<Playlist[]>([]);
   const [newName, setNewName] = useState('');
@@ -50,12 +48,12 @@ export function PlaylistsView() {
     <TuiWindow
       title={t('playlists.title')}
       badge={t('playlists.badge', { count: playlists.length })}
-      hotkey="F5"
+      hotkey="F3"
     >
       <div className="space-y-3 font-mono select-none">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-theme-border-subtle pb-2">
           <div className="text-[11px] text-theme-text-dim">
-            &gt; Custom music collections (Hotkey: [F5] or [4])
+            &gt; Custom music collections (Hotkey: [F3] or [2])
           </div>
 
           <TuiButton
@@ -119,69 +117,50 @@ export function PlaylistsView() {
             <p className="text-xs">&gt;&gt; {t('playlists.noPlaylists')} &lt;&lt;</p>
           </div>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
-            {playlists.map((pl) => {
-              const fav = isFavorite('playlist', pl.id);
-              return (
-                <div
-                  key={pl.id}
-                  onClick={() => navigate(`/playlists/${pl.id}`)}
-                  className="group p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-card transition-colors cursor-pointer flex flex-col justify-between"
-                >
-                  <div className="space-y-1.5">
-                    <div className="aspect-square bg-theme-bg border border-theme-border-dim group-hover:border-theme-accent overflow-hidden">
-                      <img
-                        src={pl.coverUrl || `/api/playlists/${pl.id}/cover`}
-                        alt={pl.name}
-                        className="w-full h-full object-cover"
-                        loading="lazy"
-                      />
-                    </div>
-
-                    <div>
-                      <h3 className="text-xs font-bold text-theme-text truncate group-hover:text-theme-highlight transition-colors">
-                        {pl.name}
-                      </h3>
-                      <p className="text-[9px] text-theme-text-dim">
-                        {t('favorites.tracksCount', { count: pl.trackCount })} •{' '}
-                        {formatTime(pl.totalDuration)}
-                      </p>
-                    </div>
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-2.5">
+            {playlists.map((pl) => (
+              <div
+                key={pl.id}
+                onClick={() => navigate(`/playlists/${pl.id}`)}
+                className="min-w-0 overflow-hidden group p-2 bg-theme-panel border border-theme-border-dim hover:border-theme-accent hover:bg-theme-card transition-colors cursor-pointer flex flex-col justify-between"
+              >
+                <div className="space-y-1.5">
+                  <div className="aspect-square bg-theme-bg border border-theme-border-dim group-hover:border-theme-accent overflow-hidden">
+                    <img
+                      src={pl.coverUrl || `/api/playlists/${pl.id}/cover`}
+                      alt={pl.name}
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
                   </div>
 
-                  <div className="pt-1.5 border-t border-theme-border-subtle mt-2 flex items-center justify-between text-xs">
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        void toggleFavorite('playlist', pl.id);
-                      }}
-                      className={`px-1.5 py-0.5 text-[10px] font-bold border transition-colors cursor-pointer ${
-                        fav
-                          ? 'bg-theme-panel text-theme-danger border-theme-danger'
-                          : 'border-theme-border-dim text-theme-text-dim hover:border-theme-danger hover:text-theme-danger'
-                      }`}
-                      title={fav ? t('favorites.removeFromFavorites') : t('favorites.addFavorite')}
-                    >
-                      <span>{fav ? t('favorites.shortActive') : t('favorites.shortAdd')}</span>
-                    </button>
-
-                    <div onClick={(e) => e.stopPropagation()}>
-                      <TuiGuardedButton
-                        variant="split"
-                        tone="danger"
-                        safeLabel={t('playlists.guardSafe')}
-                        armButtonLabel={t('playlists.guardArmed')}
-                        onConfirm={() => void handleDelete(pl.id)}
-                        className="[&>button]:!px-1.5 [&>button]:!py-0.5 [&>button]:!text-[10px]"
-                      >
-                        {t('common.deleteShort')}
-                      </TuiGuardedButton>
-                    </div>
+                  <div>
+                    <h3 className="text-xs font-bold text-theme-text truncate group-hover:text-theme-highlight transition-colors">
+                      {pl.name}
+                    </h3>
+                    <p className="text-[9px] text-theme-text-dim">
+                      {t('playlists.tracksCount', { count: pl.trackCount })} •{' '}
+                      {formatTime(pl.totalDuration)}
+                    </p>
                   </div>
                 </div>
-              );
-            })}
+
+                <div className="pt-1.5 border-t border-theme-border-subtle mt-2 flex items-center justify-end text-xs">
+                  <div onClick={(e) => e.stopPropagation()}>
+                    <TuiGuardedButton
+                      variant="split"
+                      tone="danger"
+                      safeLabel={t('playlists.guardSafe')}
+                      armButtonLabel={t('playlists.guardArmed')}
+                      onConfirm={() => void handleDelete(pl.id)}
+                      className="[&>button]:!px-1.5 [&>button]:!py-0.5 [&>button]:!text-[10px]"
+                    >
+                      {t('common.deleteShort')}
+                    </TuiGuardedButton>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         )}
       </div>

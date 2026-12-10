@@ -14,10 +14,8 @@ export interface SidebarProps {
 
 const NAV_LINKS = [
   { id: '1', key: 'F2', nameKey: 'nav.artists', path: '/artists' },
-  { id: '2', key: 'F3', nameKey: 'nav.albums', path: '/albums' },
-  { id: '3', key: 'F4', nameKey: 'nav.favorites', path: '/favorites' },
-  { id: '4', key: 'F5', nameKey: 'nav.playlists', path: '/playlists' },
-  { id: '5', key: 'F6', nameKey: 'nav.config', path: '/settings' },
+  { id: '2', key: 'F3', nameKey: 'nav.playlists', path: '/playlists' },
+  { id: '3', key: 'F4', nameKey: 'nav.config', path: '/settings' },
 ];
 
 export function Sidebar({ mobileOpen, crtMode, onCloseMobile, onToggleCrt }: SidebarProps) {
