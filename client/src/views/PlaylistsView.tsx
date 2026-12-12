@@ -148,12 +148,12 @@ export function PlaylistsView() {
                 <div className="pt-1.5 border-t border-theme-border-subtle mt-2 flex items-center justify-end text-xs">
                   <div onClick={(e) => e.stopPropagation()}>
                     <TuiGuardedButton
-                      variant="split"
+                      variant="bolt"
                       tone="danger"
                       safeLabel={t('playlists.guardSafe')}
                       armButtonLabel={t('playlists.guardArmed')}
                       onConfirm={() => void handleDelete(pl.id)}
-                      className="[&>button]:!px-1.5 [&>button]:!py-0.5 [&>button]:!text-[10px]"
+                      className="[&>button]:!py-0.5 [&>button]:!text-[10px]"
                     >
                       {t('common.deleteShort')}
                     </TuiGuardedButton>

@@ -16,14 +16,14 @@ export function QueueDrawer() {
         if (e.target === e.currentTarget) playerActions.toggleQueue(false);
       }}
     >
-      <aside className="w-full max-w-sm md:w-84 h-full bg-theme-bg border-l-2 border-theme-border flex flex-col shrink-0 select-none shadow-2xl transition-all font-mono text-xs">
-        <div className="h-9 px-2 border-b border-theme-border-dim bg-theme-panel flex items-center justify-between shrink-0 text-theme-accent">
-          <div className="flex items-center gap-1.5 font-bold">
-            <span>┌──[ {t('queue.title')} ]</span>
-            <span className="text-theme-highlight">({player.queue.length})</span>
+      <aside className="w-full max-w-sm md:w-[21rem] h-full bg-theme-bg border-l-2 border-theme-border flex flex-col shrink-0 select-none shadow-2xl transition-all font-mono text-xs">
+        <div className="h-9 px-2 border-b border-theme-border-dim bg-theme-panel flex items-center justify-between gap-2 shrink-0 text-theme-accent">
+          <div className="flex items-center gap-1.5 font-bold min-w-0">
+            <span className="truncate">┌──[ {t('queue.title')} ]</span>
+            <span className="text-theme-highlight shrink-0">({player.queue.length})</span>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-1 shrink-0">
             {player.queue.length > 0 && (
               <TuiButton
                 size="sm"

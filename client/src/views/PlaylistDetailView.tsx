@@ -199,7 +199,7 @@ export function PlaylistDetailView() {
                   <span>⇄ SHUFFLE</span>
                 </button>
                 <TuiGuardedButton
-                  variant="split"
+                  variant="hazard"
                   tone="danger"
                   safeLabel={t('playlists.guardSafe')}
                   armButtonLabel={t('playlists.guardArmed')}
